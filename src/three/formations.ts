@@ -115,7 +115,7 @@ export function computeFormationTarget(
       // Flat, dense radial sunburst mandala (golden inner core -> emerald outer rim)
       const cx = handX * 0.45;
       const cy = handY * 0.45;
-      const ringRadius = 0.8 + Math.sqrt(ratio) * 7.8;
+      const ringRadius = 0.8 + Math.sqrt(ratio) * 5.3;
       const spin = time * 0.25 * (i % 2 === 0 ? 1 : -0.5);
       const angle = i * GOLDEN_ANGLE + spin;
       const cosA = Math.cos(angle);
@@ -187,10 +187,10 @@ export function computeFormationTarget(
     }
 
     case 'SWORD_ARRAY': {
-      // Heaven's Sword Rain: thousands of vertical swords beneath overhead Magic Circle
+      // Heaven's Sword Rain: vertical swords moving through a rotating radial field.
       const cx = handX * 0.35;
       const angle = i * GOLDEN_ANGLE + time * 0.12;
-      const radial = 0.6 + Math.sqrt(ratio) * 12.5;
+      const radial = 0.6 + Math.sqrt(ratio) * 8.5;
       const hover = Math.sin(time * 2.2 + seed * 18.0) * 0.45;
 
       out.tx = cx + Math.cos(angle) * radial;

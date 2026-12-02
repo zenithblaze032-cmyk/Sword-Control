@@ -54,13 +54,13 @@ export function createSwordGeometry(): THREE.BufferGeometry {
     }
   };
 
-  // 1. Elongated blade tip pyramid: y = 0.35 -> 1.25
-  const tip: [number, number, number] = [0, 1.25, 0];
+  // 1. Elongated blade tip pyramid: y = 0.35 -> 1.15
+  const tip: [number, number, number] = [0, 1.15, 0];
   const mid: [number, number, number][] = [
     [0, 0.35, 0.028],
-    [0.085, 0.35, 0],
+    [0.07, 0.35, 0],
     [0, 0.35, -0.028],
-    [-0.085, 0.35, 0],
+    [-0.07, 0.35, 0],
   ];
   const midU = [1.0, 0.1, 1.0, 0.1];
   for (let i = 0; i < 4; i++) {
@@ -69,11 +69,11 @@ export function createSwordGeometry(): THREE.BufferGeometry {
   }
 
   // 2. Lower blade body: y = 0.04 -> 0.35
-  addDiamondRing(0.04, 0.072, 0.024, 0.35, 0.085, 0.028, 0.3, 0.55);
+  addDiamondRing(0.04, 0.058, 0.02, 0.35, 0.07, 0.024, 0.3, 0.55);
 
-  // 3. Crossguard (wide winged diamond): y = -0.04 -> 0.04
-  addDiamondRing(-0.04, 0.25, 0.036, 0.0, 0.28, 0.042, 0.24, 0.28);
-  addDiamondRing(0.0, 0.28, 0.042, 0.04, 0.08, 0.026, 0.28, 0.3);
+  // 3. Slim crossguard: y = -0.035 -> 0.035
+  addDiamondRing(-0.035, 0.15, 0.028, 0.0, 0.17, 0.03, 0.24, 0.28);
+  addDiamondRing(0.0, 0.17, 0.03, 0.035, 0.065, 0.022, 0.28, 0.3);
 
   // 4. Hilt grip: y = -0.34 -> -0.04
   addDiamondRing(-0.34, 0.028, 0.024, -0.04, 0.038, 0.028, 0.0, 0.24);

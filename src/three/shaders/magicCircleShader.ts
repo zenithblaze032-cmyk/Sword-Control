@@ -61,8 +61,8 @@ export function createMagicCircleMaterial(): THREE.ShaderMaterial {
         vec3 emerald = vec3(0.25, 0.95, 0.62);
         vec3 col = mix(gold, emerald, smoothstep(0.25, 0.92, r) * 0.35);
 
-        float alpha = (pattern + aura) * uOpacity;
-        gl_FragColor = vec4(col * (1.1 + pattern * 0.6), alpha);
+        float alpha = clamp((pattern + aura) * uOpacity * 0.55, 0.0, 0.9);
+        gl_FragColor = vec4(col * (0.75 + pattern * 0.3), alpha);
       }
     `,
     transparent: true,

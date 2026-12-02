@@ -39,22 +39,22 @@ export function createSwordShaderMaterial(): THREE.ShaderMaterial {
         float coreMask = smoothstep(0.25, 1.0, vUv.x);
 
         // Subtle per-sword energy shimmer
-        float pulse = 0.85 + 0.15 * sin(uTime * 3.5 + vSeed * 40.0);
+        float pulse = 0.9 + 0.1 * sin(uTime * 3.5 + vSeed * 40.0);
 
-        vec3 emerald = vec3(0.06, 0.88, 0.52);
-        vec3 gold = vec3(1.0, 0.86, 0.36);
+        vec3 emerald = vec3(0.05, 0.72, 0.42);
+        vec3 gold = vec3(1.0, 0.72, 0.28);
         vec3 whiteHot = vec3(1.0, 0.98, 0.88);
 
         // Mix emerald outer aura with golden central spine and tip
-        vec3 color = mix(emerald, gold, clamp(coreMask * 0.65 + tipGlow * 0.45, 0.0, 1.0));
-        color = mix(color, whiteHot, pow(tipGlow * coreMask, 2.0) * 0.65);
+        vec3 color = mix(emerald, gold, clamp(coreMask * 0.55 + tipGlow * 0.35, 0.0, 1.0));
+        color = mix(color, whiteHot, pow(tipGlow * coreMask, 2.0) * 0.24);
 
         // Slight per-sword hue shift so swarm feels rich and layered
         color = mix(color, gold * 1.1, fract(vSeed * 7.13) * 0.25);
 
         // Boost luminance slightly on formation transitions
-        float intensity = (0.72 + tipGlow * 0.55 + uBurst * 0.45) * pulse;
-        float alpha = clamp(0.65 + tipGlow * 0.35, 0.0, 1.0);
+        float intensity = (0.36 + tipGlow * 0.32 + uBurst * 0.18) * pulse;
+        float alpha = clamp(0.48 + tipGlow * 0.28, 0.0, 1.0);
 
         gl_FragColor = vec4(color * intensity, alpha);
       }

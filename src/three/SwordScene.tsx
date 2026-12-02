@@ -21,9 +21,9 @@ export function SwordScene() {
       <EffectComposer multisampling={0}>
         <Bloom
           mipmapBlur
-          luminanceThreshold={0.35}
-          luminanceSmoothing={0.25}
-          intensity={1.15}
+          luminanceThreshold={0.65}
+          luminanceSmoothing={0.18}
+          intensity={0.7}
         />
       </EffectComposer>
     </Canvas>

@@ -209,7 +209,7 @@ export function SwordSwarm() {
       dir[i3 + 1] = cdy;
       dir[i3 + 2] = cdz;
 
-      const scaleBase = 0.65 + seed * 0.35;
+      const scaleBase = 0.55 + seed * 0.3;
       writeSwordMatrix(
         matrixArray,
         i,
@@ -219,9 +219,9 @@ export function SwordSwarm() {
         cdx,
         cdy,
         cdz,
-        scaleBase * 0.9,
-        scaleBase * 1.15,
-        scaleBase * 0.9
+        scaleBase * 0.85,
+        scaleBase,
+        scaleBase * 0.85
       );
     }
 
