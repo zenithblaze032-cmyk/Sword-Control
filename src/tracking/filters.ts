@@ -45,10 +45,10 @@ export class OneEuroFilter {
     return xHat;
   }
 
-  reset(): void {
-    this.xPrev = null;
+  reset(initialValue?: number, timestampSec?: number): void {
+    this.xPrev = initialValue ?? null;
     this.dxPrev = 0;
-    this.tPrev = null;
+    this.tPrev = timestampSec ?? null;
   }
 }
 

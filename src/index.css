@@ -51,6 +51,10 @@ body,
   gap: 12px;
 }
 
+.hud-bottom.zen-mode {
+  justify-content: flex-end;
+}
+
 .glass-pill {
   pointer-events: auto;
   background: rgba(8, 14, 22, 0.72);
@@ -90,6 +94,12 @@ body,
 .badge-dot.gold {
   background: #fbbf24;
   box-shadow: 0 0 10px #fbbf24;
+}
+
+.tracking-status {
+  color: #94a3b8;
+  font-size: 10px;
+  white-space: nowrap;
 }
 
 .hud-btn {
@@ -147,4 +157,40 @@ body,
   height: 100%;
   object-fit: cover;
   transform: scaleX(-1);
+}
+
+@media (max-width: 720px) {
+  .hud-layer {
+    padding: 10px;
+  }
+
+  .hud-top {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hud-top > .glass-pill {
+    align-self: flex-start;
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .hud-top > div:last-child {
+    width: 100%;
+    align-items: stretch !important;
+  }
+
+  .hud-top > div:last-child > .glass-pill {
+    justify-content: center;
+    flex-wrap: wrap;
+    border-radius: 18px;
+  }
+
+  .hud-top > div:last-child > .glass-card {
+    align-self: flex-end;
+  }
+
+  .hud-bottom > .glass-pill {
+    max-width: 100%;
+  }
 }

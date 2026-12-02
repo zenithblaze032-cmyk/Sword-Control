@@ -1,6 +1,6 @@
 # Swords Control — Engineering Documentation
 
-An interactive 3D web experience where **up to 1,000 glowing flying swords** (default `800`) respond in real time to **webcam hand gestures** at 60+ FPS.
+An interactive 3D web experience where **up to 1,000 glowing flying swords** (default `800`) respond in real time to **webcam hand gestures**, targeting 60+ FPS depending on the browser and GPU.
 
 ---
 
@@ -30,4 +30,3 @@ An interactive 3D web experience where **up to 1,000 glowing flying swords** (de
 1. [Architecture Overview](./architecture.md) — End-to-end data flow, mutable state pattern, and frame-time budget.
 2. [Rendering & Swarm Physics](./rendering-and-physics.md) — `InstancedMesh` setup, `Float32Array` physics, shaders, magic circle, and GPGPU scaling.
 3. [Hand Tracking & Gestures](./hand-tracking-and-gestures.md) — MediaPipe landmark math, gesture classification, smoothing, and debouncing.
-4. [Implementation Roadmap](./implementation-roadmap.md) — Step-by-step build phases and verification checkpoints.

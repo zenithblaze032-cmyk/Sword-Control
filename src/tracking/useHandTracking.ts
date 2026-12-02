@@ -9,12 +9,32 @@ export type TrackingStatus = 'idle' | 'loading' | 'active' | 'error';
 const MODEL_URL =
   'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
 
+function getTrackingErrorMessage(error: unknown): string {
+  if (!(error instanceof Error)) return 'Hand tracking could not start. You can still use the mouse or keys 1–4.';
+
+  if (error.name === 'NotAllowedError' || error.name === 'PermissionDeniedError') {
+    return 'Camera access was denied. Allow camera permission in your browser settings, then try again.';
+  }
+  if (error.name === 'NotFoundError' || error.name === 'DevicesNotFoundError') {
+    return 'No camera was found. Connect a camera or continue with the mouse and keys 1–4.';
+  }
+  if (error.name === 'NotReadableError' || error.name === 'TrackStartError') {
+    return 'The camera could not be opened. It may be in use by another app; close it there and try again.';
+  }
+  if (error.name === 'SecurityError') {
+    return 'Camera access requires localhost or a secure HTTPS connection.';
+  }
+  return `${error.message} You can still use the mouse or keys 1–4.`;
+}
+
 export function useHandTracking() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const landmarkerRef = useRef<HandLandmarker | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const rafRef = useRef<number | null>(null);
   const lastVideoTimeRef = useRef<number>(-1);
+  const trackingSessionRef = useRef(0);
+  const startingRef = useRef(false);
 
   const filterX = useRef(new OneEuroFilter(1.5, 0.08));
   const filterY = useRef(new OneEuroFilter(1.5, 0.08));
@@ -23,7 +43,10 @@ export function useHandTracking() {
   const [status, setStatus] = useState<TrackingStatus>('idle');
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  const stopTracking = useCallback(() => {
+  const stopTracking = useCallback((updateUI = true) => {
+    trackingSessionRef.current += 1;
+    startingRef.current = false;
+
     if (rafRef.current !== null) {
       cancelAnimationFrame(rafRef.current);
       rafRef.current = null;
@@ -43,14 +66,19 @@ export function useHandTracking() {
     swarmState.webcamActive = false;
     swarmState.handDetected = false;
     swarmState.landmarks = null;
+    lastVideoTimeRef.current = -1;
     filterX.current.reset();
     filterY.current.reset();
-    setStatus('idle');
-    setErrorMessage(null);
+    if (updateUI) {
+      setStatus('idle');
+      setErrorMessage(null);
+    }
   }, []);
 
   const startTracking = useCallback(async () => {
-    if (status === 'loading' || status === 'active') return;
+    if (startingRef.current || streamRef.current) return;
+    const session = ++trackingSessionRef.current;
+    startingRef.current = true;
     setStatus('loading');
     setErrorMessage(null);
 
@@ -62,8 +90,10 @@ export function useHandTracking() {
       // Initialize MediaPipe HandLandmarker once (GPU with CPU fallback)
       if (!landmarkerRef.current) {
         const vision = await FilesetResolver.forVisionTasks('/mediapipe/wasm');
+        if (session !== trackingSessionRef.current) return;
+        let landmarker: HandLandmarker;
         try {
-          landmarkerRef.current = await HandLandmarker.createFromOptions(vision, {
+          landmarker = await HandLandmarker.createFromOptions(vision, {
             baseOptions: {
               modelAssetPath: MODEL_URL,
               delegate: 'GPU',
@@ -75,7 +105,8 @@ export function useHandTracking() {
             minTrackingConfidence: 0.55,
           });
         } catch {
-          landmarkerRef.current = await HandLandmarker.createFromOptions(vision, {
+          if (session !== trackingSessionRef.current) return;
+          landmarker = await HandLandmarker.createFromOptions(vision, {
             baseOptions: {
               modelAssetPath: MODEL_URL,
               delegate: 'CPU',
@@ -87,6 +118,11 @@ export function useHandTracking() {
             minTrackingConfidence: 0.55,
           });
         }
+        if (session !== trackingSessionRef.current) {
+          landmarker.close();
+          return;
+        }
+        landmarkerRef.current = landmarker;
       }
 
       const stream = await navigator.mediaDevices.getUserMedia({
@@ -98,7 +134,27 @@ export function useHandTracking() {
         audio: false,
       });
 
+      if (session !== trackingSessionRef.current) {
+        for (const track of stream.getTracks()) track.stop();
+        return;
+      }
+
       streamRef.current = stream;
+      const cameraTrack = stream.getVideoTracks()[0];
+      if (!cameraTrack) {
+        throw new Error('No video track was provided by the camera.');
+      }
+
+      cameraTrack.addEventListener(
+        'ended',
+        () => {
+          if (streamRef.current !== stream) return;
+          stopTracking();
+          setErrorMessage('The camera disconnected. Reconnect it to resume hand control; mouse and keys 1–4 still work.');
+          setStatus('error');
+        },
+        { once: true }
+      );
 
       const video = videoRef.current;
       if (!video) {
@@ -107,10 +163,16 @@ export function useHandTracking() {
 
       video.srcObject = stream;
       await video.play();
+      if (session !== trackingSessionRef.current) {
+        for (const track of stream.getTracks()) track.stop();
+        return;
+      }
 
       swarmState.webcamActive = true;
       debouncer.current.sync(swarmState.mode);
+      startingRef.current = false;
       setStatus('active');
+      lastVideoTimeRef.current = -1;
 
       const detectLoop = () => {
         const vid = videoRef.current;
@@ -121,10 +183,23 @@ export function useHandTracking() {
         if (vid.readyState >= 2 && vid.currentTime !== lastVideoTimeRef.current) {
           lastVideoTimeRef.current = vid.currentTime;
           const nowMs = performance.now();
-          const result = detector.detectForVideo(vid, nowMs);
+          let result;
+          try {
+            result = detector.detectForVideo(vid, nowMs);
+          } catch (err) {
+            stopTracking();
+            setErrorMessage(getTrackingErrorMessage(err));
+            setStatus('error');
+            return;
+          }
 
           if (result.landmarks && result.landmarks.length > 0) {
             const landmarks = result.landmarks[0];
+            const nowSec = nowMs * 0.001;
+            if (!swarmState.handDetected) {
+              filterX.current.reset(swarmState.targetX, nowSec);
+              filterY.current.reset(swarmState.targetY, nowSec);
+            }
             swarmState.handDetected = true;
             swarmState.landmarks = landmarks;
 
@@ -146,7 +221,6 @@ export function useHandTracking() {
             const rawWorldX = Math.max(-halfW * 0.9, Math.min(halfW * 0.9, ndcX * halfW * 0.85));
             const rawWorldY = Math.max(-halfH * 0.85, Math.min(halfH * 0.85, ndcY * halfH * 0.85));
 
-            const nowSec = nowMs * 0.001;
             swarmState.targetX = filterX.current.filter(rawWorldX, nowSec);
             swarmState.targetY = filterY.current.filter(rawWorldY, nowSec);
             swarmState.targetZ = 0;
@@ -161,16 +235,20 @@ export function useHandTracking() {
 
       rafRef.current = requestAnimationFrame(detectLoop);
     } catch (err) {
+      if (session !== trackingSessionRef.current) return;
       stopTracking();
-      const message = err instanceof Error ? err.message : 'Failed to start webcam hand tracking.';
-      setErrorMessage(message);
+      setErrorMessage(getTrackingErrorMessage(err));
       setStatus('error');
+    } finally {
+      if (session === trackingSessionRef.current) {
+        startingRef.current = false;
+      }
     }
-  }, [status, stopTracking]);
+  }, [stopTracking]);
 
   useEffect(() => {
     return () => {
-      stopTracking();
+      stopTracking(false);
       landmarkerRef.current?.close();
       landmarkerRef.current = null;
     };

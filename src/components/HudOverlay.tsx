@@ -44,6 +44,15 @@ export function HudOverlay() {
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target;
+      if (e.altKey || e.ctrlKey || e.metaKey || e.repeat) return;
+      if (
+        target instanceof HTMLElement &&
+        (target.isContentEditable || ['INPUT', 'SELECT', 'TEXTAREA'].includes(target.tagName))
+      ) {
+        return;
+      }
+
       if (e.key === '1') setSwarmMode('PALM_LOTUS');
       else if (e.key === '2') setSwarmMode('SWORD_FOLLOW');
       else if (e.key === '3') setSwarmMode('FIST_VORTEX');
@@ -69,6 +78,17 @@ export function HudOverlay() {
                 : 'inactive'
               }`}
           />
+          <span className="tracking-status" role="status" aria-live="polite">
+            {status === 'active'
+              ? swarmState.handDetected
+                ? 'Hand detected'
+                : 'Camera on · show hand'
+              : status === 'loading'
+                ? 'Starting camera'
+                : status === 'error'
+                  ? 'Camera unavailable'
+                  : 'Mouse + keys'}
+          </span>
           <span style={{ fontSize: 13, fontWeight: 600, letterSpacing: '0.02em' }}>
             SWORDS CONTROL
           </span>
@@ -121,7 +141,7 @@ export function HudOverlay() {
                 >
                   {showPip ? 'Hide Cam' : 'Show Cam'}
                 </button>
-                <button type="button" className="hud-btn active" onClick={stopTracking}>
+                <button type="button" className="hud-btn active" onClick={() => stopTracking()}>
                   Stop Hand Tracking
                 </button>
               </>
@@ -140,6 +160,7 @@ export function HudOverlay() {
           {errorMessage && (
             <div
               className="glass-card"
+              role="alert"
               style={{
                 maxWidth: 260,
                 fontSize: 12,
@@ -171,13 +192,14 @@ export function HudOverlay() {
       </div>
 
       {/* Bottom Formation Bar */}
-      <div className="hud-bottom">
+      <div className={`hud-bottom${zenMode ? ' zen-mode' : ''}`}>
         {zenMode ? (
           <button
             type="button"
             className="glass-pill"
             onClick={() => setZenMode(false)}
             title="Click or press Z to show controls"
+            aria-label={`Show controls. Current formation: ${activeInfo.title}`}
             style={{ cursor: 'pointer', padding: '6px 14px' }}
           >
             <span className="badge-dot" />
@@ -191,7 +213,7 @@ export function HudOverlay() {
               <span style={{ fontSize: 13, fontWeight: 600, color: '#fef3c7' }}>
                 {activeInfo.title}
               </span>
-              <span style={{ fontSize: 11, color: '#94a3b8' }}>
+              <span style={{ fontSize: 11, color: '#94a3b8' }} role="status" aria-live="polite">
                 {activeInfo.subtitle} · Keys 1–4 · Z Zen
               </span>
             </div>
