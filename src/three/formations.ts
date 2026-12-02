@@ -190,7 +190,7 @@ export function computeFormationTarget(
       // Heaven's Sword Rain: vertical swords moving through a rotating radial field.
       const cx = handX * 0.35;
       const angle = i * GOLDEN_ANGLE + time * 0.12;
-      const radial = 0.6 + Math.sqrt(ratio) * 8.5;
+      const radial = 0.6 + Math.sqrt(ratio) * 12.5;
       const hover = Math.sin(time * 2.2 + seed * 18.0) * 0.45;
 
       out.tx = cx + Math.cos(angle) * radial;

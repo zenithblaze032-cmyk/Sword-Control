@@ -132,10 +132,12 @@ No webcam frames or preview images were saved. This was a single pass only; repe
 - Moving the hand sweeps the follow stream smoothly; holding a pose stabilizes the other three patterns.
 - Switching between every pair of modes does not visibly pop, clip, or leave stragglers.
 
-**Phase 3 status — deferred**
+**Phase 3 status — broader work deferred**
 
-- Deferred at the user's request. No Phase 3 formation or motion changes are retained; the implementation remains at the Phase 2 baseline.
+- Deferred at the user's request. Other formations and motion remain at the Phase 2 baseline; the only later adjustment is the requested Heaven's Sword Array screen coverage and slight mode-specific sword enlargement.
 - Phase 1 and Phase 2 changes and captures remain intact. The Phase 3 captures are historical experiments, not the current app state.
+- The Heaven's Sword Array now reaches a 13.1-unit outer radius and uses 10% larger swords in that mode. At 800 swords, the updated capture shows the wider coverage:
+  ![Expanded Heaven's Sword Array](./reference-baseline/heaven-array-expanded.png)
 
 ### Phase 4 — Match hand control and presentation
 
