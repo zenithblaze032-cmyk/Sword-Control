@@ -45,12 +45,15 @@ export interface SwarmSharedState {
   swordCount: number;
   fps: number;
   burstTimer: number;
+  avgSpeed: number;
 }
 
 /**
  * Mutable shared store read directly inside R3F's useFrame loop
  * so 30-60 Hz hand tracking updates never trigger React re-renders.
  */
+export const MAX_SWORDS = 1000;
+
 export const swarmState: SwarmSharedState = {
   mode: 'PALM_LOTUS',
   targetX: 0,
@@ -60,9 +63,10 @@ export const swarmState: SwarmSharedState = {
   webcamActive: false,
   handVelocity: 0,
   landmarks: null,
-  swordCount: 12000,
+  swordCount: 800,
   fps: 60,
   burstTimer: 0,
+  avgSpeed: 0,
 };
 
 type Listener = () => void;
@@ -87,7 +91,8 @@ export function setSwarmMode(nextMode: GestureMode): void {
 }
 
 export function setSwordCount(count: number): void {
-  if (swarmState.swordCount === count) return;
-  swarmState.swordCount = count;
+  const clamped = Math.max(1, Math.min(MAX_SWORDS, count));
+  if (swarmState.swordCount === clamped) return;
+  swarmState.swordCount = clamped;
   notifySwarmUI();
 }

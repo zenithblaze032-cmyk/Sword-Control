@@ -33,7 +33,7 @@ Standard PBR (`MeshStandardMaterial`) computes multi-light reflections per pixel
 ## 3. Physics & Motion (`Float32Array` Buffers)
 
 ### Memory Layout
-For `COUNT = 12000` (configurable up to `20000+`):
+For `MAX_SWORDS = 1000` (default `800`, selectable `250 / 500 / 800 / 1000`):
 
 ```ts
 const pos = new Float32Array(COUNT * 3);     // Current x, y, z

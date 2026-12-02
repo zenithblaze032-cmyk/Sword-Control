@@ -77,22 +77,27 @@ To maintain a steady 60+ FPS while tracking a live webcam feed and updating 10,0
 src/
 ├── main.tsx
 ├── App.tsx
+├── index.css
+├── audio/
+│   └── qiAudio.ts             # Web Audio API wind/hum & transition chime synthesizer
 ├── state/
-│   └── swarmStore.ts          # Mutable shared state (hand pos, gesture, settings)
+│   └── swarmStore.ts          # Mutable shared state (MAX_SWORDS=1000, gesture, target3D)
 ├── tracking/
 │   ├── useHandTracking.ts     # MediaPipe HandLandmarker lifecycle & video loop
 │   ├── gestureClassifier.ts   # Landmark distances -> GestureMode enum
-│   └── filters.ts             # Exponential / One-Euro smoothing & hysteresis
+│   └── filters.ts             # One-Euro smoothing & GestureDebouncer
 ├── three/
 │   ├── SwordScene.tsx         # R3F Canvas, camera, Bloom post-processing
 │   ├── SwordSwarm.tsx         # InstancedMesh + Float32Array physics & formations
+│   ├── swordGeometry.ts       # Low-poly merged blade/crossguard/hilt geometry
 │   ├── formations.ts          # Target position/orientation math per GestureMode
 │   ├── MagicCircle.tsx        # Procedural GLSL magic circle halo
+│   ├── TargetCursor.tsx       # Glowing 3D hand/pointer targeting halo
 │   ├── Starfield.tsx          # Background ambient particle field
 │   └── shaders/
 │       ├── swordShader.ts     # Custom emerald-gold Sword Qi shader
 │       └── magicCircleShader.ts
 └── components/
-    ├── HudOverlay.tsx         # Minimal mode indicator, sword count, webcam preview toggle
-    └── WebcamPip.tsx          # Optional small mirrored camera feed + landmark overlay
+    ├── HudOverlay.tsx         # Mode bar, sword count (250-1000), Zen Mode (Z), audio & webcam
+    └── WebcamPip.tsx          # Mirrored camera feed + 21-landmark skeleton overlay
 ```

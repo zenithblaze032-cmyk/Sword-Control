@@ -32,11 +32,11 @@ export function MagicCircle() {
   return (
     <mesh
       ref={meshRef}
-      position={[0, 6.2, -1.5]}
-      rotation={[-Math.PI / 2.35, 0, 0]}
+      position={[0, 7.6, -1.5]}
+      rotation={[-Math.PI / 2.25, 0, 0]}
       material={material}
     >
-      <planeGeometry args={[18, 18]} />
+      <planeGeometry args={[22, 22]} />
     </mesh>
   );
 }

@@ -54,8 +54,8 @@ export function createSwordGeometry(): THREE.BufferGeometry {
     }
   };
 
-  // 1. Blade tip pyramid: y = 0.35 -> 1.0
-  const tip: [number, number, number] = [0, 1.0, 0];
+  // 1. Elongated blade tip pyramid: y = 0.35 -> 1.25
+  const tip: [number, number, number] = [0, 1.25, 0];
   const mid: [number, number, number][] = [
     [0, 0.35, 0.028],
     [0.085, 0.35, 0],

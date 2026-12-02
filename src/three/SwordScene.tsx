@@ -3,6 +3,7 @@ import { EffectComposer, Bloom } from '@react-three/postprocessing';
 import { SwordSwarm } from './SwordSwarm';
 import { MagicCircle } from './MagicCircle';
 import { Starfield } from './Starfield';
+import { TargetCursor } from './TargetCursor';
 
 export function SwordScene() {
   return (
@@ -15,6 +16,7 @@ export function SwordScene() {
       <color attach="background" args={['#03060a']} />
       <Starfield />
       <MagicCircle />
+      <TargetCursor />
       <SwordSwarm />
       <EffectComposer multisampling={0}>
         <Bloom

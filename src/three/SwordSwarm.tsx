@@ -1,12 +1,12 @@
 import { useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
-import { notifySwarmUI, swarmState } from '../state/swarmStore';
+import { MAX_SWORDS, notifySwarmUI, swarmState } from '../state/swarmStore';
 import { createSwordGeometry } from './swordGeometry';
 import { createSwordShaderMaterial } from './shaders/swordShader';
 import { computeFormationTarget, FormationTarget, writeSwordMatrix } from './formations';
+import { qiAudio } from '../audio/qiAudio';
 
-const MAX_SWORDS = 25000;
 const TRAIL_LEN = 32;
 
 export function SwordSwarm() {
@@ -103,6 +103,7 @@ export function SwordSwarm() {
     const modeChanged = sim.lastMode !== swarmState.mode;
     if (modeChanged) {
       sim.lastMode = swarmState.mode;
+      qiAudio.playTransitionChime(swarmState.mode);
       for (let i = 0; i < count; i++) {
         const i3 = i * 3;
         sim.vel[i3] += (sim.pos[i3] * 0.18 + (sim.seeds[i] - 0.5) * 4.0);
@@ -128,6 +129,7 @@ export function SwordSwarm() {
     const hx = swarmState.targetX;
     const hy = swarmState.targetY;
     const hz = swarmState.targetZ;
+    let speedSum = 0;
 
     for (let i = 0; i < count; i++) {
       const i3 = i * 3;
@@ -179,6 +181,7 @@ export function SwordSwarm() {
 
       // Blend velocity direction with formation direction
       const speed = Math.hypot(vx, vy, vz);
+      speedSum += speed;
       let vdx = targetOut.dx;
       let vdy = targetOut.dy;
       let vdz = targetOut.dz;
@@ -206,7 +209,7 @@ export function SwordSwarm() {
       dir[i3 + 1] = cdy;
       dir[i3 + 2] = cdz;
 
-      const scaleBase = 0.42 + seed * 0.24;
+      const scaleBase = 0.65 + seed * 0.35;
       writeSwordMatrix(
         matrixArray,
         i,
@@ -223,6 +226,9 @@ export function SwordSwarm() {
     }
 
     mesh.instanceMatrix.needsUpdate = true;
+    const avgSpeed = count > 0 ? speedSum / count : 0;
+    swarmState.avgSpeed = avgSpeed;
+    qiAudio.update(avgSpeed);
 
     // Update FPS metric roughly every 0.5s
     sim.fpsFrames += 1;

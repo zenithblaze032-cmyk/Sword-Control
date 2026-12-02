@@ -8,15 +8,34 @@ import {
   swarmState,
 } from '../state/swarmStore';
 import { useHandTracking } from '../tracking/useHandTracking';
+import { qiAudio } from '../audio/qiAudio';
 import { WebcamPip } from './WebcamPip';
 
-const SWORD_COUNTS = [500, 800, 1000, 1500, 2000];
+const SWORD_COUNTS = [250, 500, 800, 1000];
 const MODES: GestureMode[] = ['PALM_LOTUS', 'SWORD_FOLLOW', 'FIST_VORTEX', 'SWORD_ARRAY'];
 
 export function HudOverlay() {
   const [, setTick] = useState(0);
   const [showPip, setShowPip] = useState(true);
+  const [soundOn, setSoundOn] = useState(false);
+  const [zenMode, setZenMode] = useState(false);
   const { videoRef, status, errorMessage, startTracking, stopTracking } = useHandTracking();
+
+  const toggleSound = () => {
+    if (qiAudio.isEnabled()) {
+      qiAudio.stop();
+      setSoundOn(false);
+    } else {
+      qiAudio.start();
+      setSoundOn(true);
+    }
+  };
+
+  useEffect(() => {
+    return () => {
+      qiAudio.stop();
+    };
+  }, []);
 
   useEffect(() => {
     const unsubscribe = subscribeSwarmUI(() => setTick((t) => t + 1));
@@ -29,6 +48,7 @@ export function HudOverlay() {
       else if (e.key === '2') setSwarmMode('SWORD_FOLLOW');
       else if (e.key === '3') setSwarmMode('FIST_VORTEX');
       else if (e.key === '4') setSwarmMode('SWORD_ARRAY');
+      else if (e.key === 'z' || e.key === 'Z') setZenMode((v) => !v);
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
@@ -38,8 +58,8 @@ export function HudOverlay() {
 
   return (
     <div className="hud-layer">
-      {/* Top Bar */}
-      <div className="hud-top">
+      {/* Top Bar (hidden in Zen Mode) */}
+      <div className="hud-top" style={{ opacity: zenMode ? 0 : 1, pointerEvents: zenMode ? 'none' : 'auto', transition: 'opacity 0.2s ease' }}>
         <div className="glass-pill">
           <span
             className={`badge-dot ${swarmState.handDetected
@@ -76,6 +96,22 @@ export function HudOverlay() {
         {/* Right Controls & Webcam Preview */}
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 10 }}>
           <div className="glass-pill">
+            <button
+              type="button"
+              className={`hud-btn ${soundOn ? 'active' : ''}`}
+              onClick={toggleSound}
+              title="Toggle Sword Qi wind & chime audio"
+            >
+              {soundOn ? 'Qi Sound: On' : 'Qi Sound: Off'}
+            </button>
+            <button
+              type="button"
+              className="hud-btn"
+              onClick={() => setZenMode(true)}
+              title="Minimalist view (Press Z to toggle)"
+            >
+              Zen Mode (Z)
+            </button>
             {status === 'active' ? (
               <>
                 <button
@@ -136,32 +172,47 @@ export function HudOverlay() {
 
       {/* Bottom Formation Bar */}
       <div className="hud-bottom">
-        <div className="glass-pill" style={{ flexWrap: 'wrap', justifyContent: 'center' }}>
-          <div style={{ display: 'flex', flexDirection: 'column', paddingRight: 8 }}>
-            <span style={{ fontSize: 13, fontWeight: 600, color: '#fef3c7' }}>
+        {zenMode ? (
+          <button
+            type="button"
+            className="glass-pill"
+            onClick={() => setZenMode(false)}
+            title="Click or press Z to show controls"
+            style={{ cursor: 'pointer', padding: '6px 14px' }}
+          >
+            <span className="badge-dot" />
+            <span style={{ fontSize: 12, fontWeight: 600, color: '#fef3c7' }}>
               {activeInfo.title}
             </span>
-            <span style={{ fontSize: 11, color: '#94a3b8' }}>
-              {activeInfo.subtitle} · Keys 1–4
-            </span>
-          </div>
+          </button>
+        ) : (
+          <div className="glass-pill" style={{ flexWrap: 'wrap', justifyContent: 'center' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', paddingRight: 8 }}>
+              <span style={{ fontSize: 13, fontWeight: 600, color: '#fef3c7' }}>
+                {activeInfo.title}
+              </span>
+              <span style={{ fontSize: 11, color: '#94a3b8' }}>
+                {activeInfo.subtitle} · Keys 1–4 · Z Zen
+              </span>
+            </div>
 
-          {MODES.map((m) => {
-            const info = GESTURE_LABELS[m];
-            const isActive = swarmState.mode === m;
-            return (
-              <button
-                key={m}
-                type="button"
-                className={`hud-btn ${isActive ? 'active' : ''}`}
-                onClick={() => setSwarmMode(m)}
-                title={info.subtitle}
-              >
-                [{info.keyHint}] {info.title}
-              </button>
-            );
-          })}
-        </div>
+            {MODES.map((m) => {
+              const info = GESTURE_LABELS[m];
+              const isActive = swarmState.mode === m;
+              return (
+                <button
+                  key={m}
+                  type="button"
+                  className={`hud-btn ${isActive ? 'active' : ''}`}
+                  onClick={() => setSwarmMode(m)}
+                  title={info.subtitle}
+                >
+                  [{info.keyHint}] {info.title}
+                </button>
+              );
+            })}
+          </div>
+        )}
       </div>
     </div>
   );

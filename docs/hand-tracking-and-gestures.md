@@ -7,7 +7,7 @@ This document describes how webcam video is converted into smooth 3D control sig
 ## 1. MediaPipe `HandLandmarker` Setup
 
 Use `@mediapipe/tasks-vision`:
-- Initialize `FilesetResolver.forVisionTasks(...)` and `HandLandmarker.createFromOptions(...)`.
+- Initialize `FilesetResolver.forVisionTasks('/mediapipe/wasm')` (served locally from `public/mediapipe/wasm/`) and `HandLandmarker.createFromOptions(...)` with automatic `'GPU'` → `'CPU'` delegate fallback.
 - Configure:
   - `runningMode: "VIDEO"`
   - `numHands: 1` (can be expanded to `2` later for dual-hand split swarms)

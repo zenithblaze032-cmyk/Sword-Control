@@ -1,15 +1,16 @@
 # Swords Control — Engineering Documentation
 
-An interactive 3D web experience where **10,000+ glowing flying swords** respond in real time to **webcam hand gestures** at 60+ FPS.
+An interactive 3D web experience where **up to 1,000 glowing flying swords** (default `800`) respond in real time to **webcam hand gestures** at 60+ FPS.
 
 ---
 
 ## Core Goals
 
-- **Scale:** Render and animate **10,000–20,000+ swords** simultaneously in the browser with minimal CPU/GPU bottleneck.
+- **Scale & Clarity:** Render and animate **250–1,000 swords** simultaneously in a single instanced draw call with crisp, readable blade silhouettes.
 - **Responsiveness:** Low-latency webcam hand tracking mapped directly to 3D swarm formations without triggering React re-render overhead.
-- **Visual Style:** Glowing jade-emerald and gold *Sword Qi* aesthetic (custom shaders, additive blending, bloom post-processing, starfield, and a procedural magic circle).
-- **Accessibility / Testability:** Full keyboard and mouse fallback modes so formations and physics can be developed and tested even without a camera.
+- **Visual Style:** Glowing jade-emerald and gold *Sword Qi* aesthetic (custom shaders, additive blending, bloom post-processing, starfield, targeting halo, and a procedural magic circle).
+- **Audio & Zen Mode:** Optional Web Audio API *Qi* wind & chime synthesis plus a minimalist **Zen Mode (`Z`)** HUD.
+- **Accessibility / Testability:** Full keyboard (`1`–`4`) and mouse fallback controls when webcam tracking is off.
 
 ---
 

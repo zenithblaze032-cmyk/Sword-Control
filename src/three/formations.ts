@@ -112,30 +112,30 @@ export function computeFormationTarget(
 
   switch (mode) {
     case 'PALM_LOTUS': {
-      // Concentric radial mandala blooming outward in XY with subtle Z depth
+      // Flat, dense radial sunburst mandala (golden inner core -> emerald outer rim)
       const cx = handX * 0.45;
       const cy = handY * 0.45;
-      const ringRadius = 1.1 + Math.sqrt(ratio) * 7.6;
-      const spin = time * 0.28 * (i % 2 === 0 ? 1 : -0.6);
+      const ringRadius = 0.8 + Math.sqrt(ratio) * 7.8;
+      const spin = time * 0.25 * (i % 2 === 0 ? 1 : -0.5);
       const angle = i * GOLDEN_ANGLE + spin;
       const cosA = Math.cos(angle);
       const sinA = Math.sin(angle);
 
-      const wave = Math.sin(ringRadius * 1.1 - time * 2.0 + seed * 6.28) * 0.45;
+      const wave = Math.sin(ringRadius * 1.1 - time * 2.0 + seed * 6.28) * 0.14;
       out.tx = cx + cosA * ringRadius;
       out.ty = cy + sinA * ringRadius;
-      out.tz = handZ * 0.45 + (seed - 0.5) * 1.6 + wave;
+      out.tz = handZ * 0.35 + (seed - 0.5) * 0.35 + wave;
 
-      // Point radially outward from center
+      // Point strictly radially outward from center
       out.dx = cosA;
       out.dy = sinA;
-      out.dz = wave * 0.15;
-      out.orientWeight = 0.85;
+      out.dz = 0;
+      out.orientWeight = 0.96;
       break;
     }
 
     case 'SWORD_FOLLOW': {
-      // Flowing ribbon / dragon stream trailing the smoothed fingertip path
+      // Wide, sweeping murmuration/flock trailing the smoothed fingertip path
       const trailFloat = ratio * (trailLen - 1);
       const idx0 = Math.min(trailLen - 1, Math.floor(trailFloat));
       const idx1 = Math.min(trailLen - 1, idx0 + 1);
@@ -145,14 +145,14 @@ export function computeFormationTarget(
       const by = trailY[idx0] + (trailY[idx1] - trailY[idx0]) * frac;
       const bz = trailZ[idx0] + (trailZ[idx1] - trailZ[idx0]) * frac;
 
-      // Helical spread widens gently along the tail
-      const spread = 0.55 + ratio * 2.8;
-      const helixAngle = ratio * 38.0 - time * 4.2 + seed * 6.28318;
-      const radial = (0.3 + 0.7 * seed) * spread;
+      // Broader flock spread with gentle wave instead of tight corkscrew
+      const spread = 1.4 + ratio * 5.2;
+      const flowAngle = ratio * 16.0 - time * 2.4 + seed * 6.28318;
+      const radial = (0.25 + 0.75 * seed) * spread;
 
-      out.tx = bx + Math.cos(helixAngle) * radial;
-      out.ty = by + Math.sin(helixAngle) * radial;
-      out.tz = bz + Math.sin(helixAngle * 0.7 + seed * 12.0) * spread * 0.65;
+      out.tx = bx + Math.cos(flowAngle) * radial;
+      out.ty = by + Math.sin(flowAngle * 0.85) * radial * 0.75;
+      out.tz = bz + Math.sin(flowAngle * 0.6 + seed * 12.0) * spread * 0.5;
 
       // Velocity-driven alignment creates crisp swooping sword streams
       out.dx = 0;
@@ -163,26 +163,26 @@ export function computeFormationTarget(
     }
 
     case 'FIST_VORTEX': {
-      // Compact spinning Fibonacci sphere / defensive sword shield
+      // Crisp, tightly woven spiral-band Fibonacci sphere
       const cx = handX * 0.55;
       const cy = handY * 0.55;
       const yNorm = 1 - 2 * ratio;
       const radiusAtY = Math.sqrt(Math.max(0, 1 - yNorm * yNorm));
-      const theta = i * GOLDEN_ANGLE + time * 1.85;
+      const theta = i * GOLDEN_ANGLE + time * 2.1;
 
-      const shellRadius = 3.2 + (seed - 0.5) * 1.1;
+      const shellRadius = 3.4 + (seed - 0.5) * 0.25;
       const rx = Math.cos(theta) * radiusAtY;
       const rz = Math.sin(theta) * radiusAtY;
 
       out.tx = cx + rx * shellRadius;
       out.ty = cy + yNorm * shellRadius;
-      out.tz = handZ * 0.45 + rz * shellRadius;
+      out.tz = handZ * 0.4 + rz * shellRadius;
 
-      // Tangent direction around Y-axis for vortex blades
+      // Tangent direction around Y-axis for woven vortex bands
       out.dx = -rz;
-      out.dy = 0.25 * Math.sin(theta * 2.0);
+      out.dy = 0.12 * Math.sin(theta * 2.0);
       out.dz = rx;
-      out.orientWeight = 0.7;
+      out.orientWeight = 0.85;
       break;
     }
 
