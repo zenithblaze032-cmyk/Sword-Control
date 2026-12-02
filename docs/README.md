@@ -6,11 +6,11 @@ An interactive 3D web experience where **up to 1,000 glowing flying swords** (de
 
 ## Core Goals
 
-- **Scale & Clarity:** Render and animate **250–1,000 swords** simultaneously in a single instanced draw call with crisp, readable blade silhouettes.
+- **Scale & Clarity:** Render and animate **50–1,000 swords** (default `800`) simultaneously in a single instanced draw call with crisp, readable blade silhouettes.
 - **Responsiveness:** Low-latency webcam hand tracking mapped directly to 3D swarm formations without triggering React re-render overhead.
-- **Visual Style:** Glowing jade-emerald and gold *Sword Qi* aesthetic (custom shaders, additive blending, bloom post-processing, starfield, targeting halo, and a procedural magic circle).
-- **Audio & Zen Mode:** Optional Web Audio API *Qi* wind & chime synthesis plus a minimalist **Zen Mode (`Z`)** HUD.
-- **Accessibility / Testability:** Full keyboard (`1`–`4`) and mouse fallback controls when webcam tracking is off.
+- **Visual Style:** Glowing jade-emerald and gold *Sword Qi* aesthetic (custom shaders, additive blending, bloom post-processing, starfield, targeting halo, and an `18 × 18` procedural magic circle).
+- **Audio & Minimal HUD:** Web Audio API *Qi* wind & chime synthesis (auto-unlocked on first interaction) plus a minimal bottom-center status badge with a sword-count slider.
+- **Accessibility / Testability:** Full keyboard (`1`–`5`) and mouse fallback controls when webcam tracking is off.
 
 ---
 

@@ -11,9 +11,9 @@ Use `@mediapipe/tasks-vision`:
 - Configure:
   - `runningMode: "VIDEO"`
   - `numHands: 1` (can be expanded to `2` later for dual-hand split swarms)
-  - `minHandDetectionConfidence: 0.6`
-  - `minHandPresenceConfidence: 0.6`
-  - `minTrackingConfidence: 0.6`
+  - `minHandDetectionConfidence: 0.45`
+  - `minHandPresenceConfidence: 0.45`
+  - `minTrackingConfidence: 0.5`
 - Capture webcam frames via `navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480, facingMode: "user" } })`.
 - Run `handLandmarker.detectForVideo(video, performance.now())` inside `requestVideoFrameCallback` (or a throttled `requestAnimationFrame` at ~30 FPS) so inference only runs when a new camera frame is actually ready.
 
@@ -31,13 +31,13 @@ MediaPipe returns **21 landmarks** per hand in normalized image coordinates (`x,
 - `17–20`: Pinky (`MCP, PIP, DIP, TIP`)
 
 ### Scale-Invariant Extension Check
-Comparing raw Y coordinates breaks when the hand tilts or points sideways. Instead, compare **Euclidean distance from the wrist (`0`)**:
+Comparing raw Y coordinates breaks when the hand tilts or points sideways. Instead, compare **3D Euclidean distance (`dist3D`) from the wrist (`0`)**:
 
-- **Index extended:** `dist(8, 0) > dist(6, 0) * 1.1`
-- **Middle extended:** `dist(12, 0) > dist(10, 0) * 1.1`
-- **Ring extended:** `dist(16, 0) > dist(14, 0) * 1.1`
-- **Pinky extended:** `dist(20, 0) > dist(18, 0) * 1.1`
-- **Thumb extended:** `dist(4, 17) > dist(2, 17) * 1.15` (distance from thumb tip to pinky MCP works reliably regardless of hand rotation).
+- **Index extended:** `dist3D(8, 0) > dist3D(6, 0) * 1.06`
+- **Middle extended:** `dist3D(12, 0) > dist3D(10, 0) * 1.06`
+- **Ring extended:** `dist3D(16, 0) > dist3D(14, 0) * 1.06`
+- **Pinky extended:** `dist3D(20, 0) > dist3D(18, 0) * 1.06`
+- **Thumb extended:** `dist3D(4, 17) > dist3D(2, 17) * 1.12` (distance from thumb tip to pinky MCP works reliably regardless of hand rotation).
 
 ---
 
