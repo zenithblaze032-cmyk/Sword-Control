@@ -1,0 +1,168 @@
+import { useEffect, useState } from 'react';
+import {
+  GESTURE_LABELS,
+  GestureMode,
+  setSwarmMode,
+  setSwordCount,
+  subscribeSwarmUI,
+  swarmState,
+} from '../state/swarmStore';
+import { useHandTracking } from '../tracking/useHandTracking';
+import { WebcamPip } from './WebcamPip';
+
+const SWORD_COUNTS = [500, 800, 1000, 1500, 2000];
+const MODES: GestureMode[] = ['PALM_LOTUS', 'SWORD_FOLLOW', 'FIST_VORTEX', 'SWORD_ARRAY'];
+
+export function HudOverlay() {
+  const [, setTick] = useState(0);
+  const [showPip, setShowPip] = useState(true);
+  const { videoRef, status, errorMessage, startTracking, stopTracking } = useHandTracking();
+
+  useEffect(() => {
+    const unsubscribe = subscribeSwarmUI(() => setTick((t) => t + 1));
+    return unsubscribe;
+  }, []);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === '1') setSwarmMode('PALM_LOTUS');
+      else if (e.key === '2') setSwarmMode('SWORD_FOLLOW');
+      else if (e.key === '3') setSwarmMode('FIST_VORTEX');
+      else if (e.key === '4') setSwarmMode('SWORD_ARRAY');
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  const activeInfo = GESTURE_LABELS[swarmState.mode];
+
+  return (
+    <div className="hud-layer">
+      {/* Top Bar */}
+      <div className="hud-top">
+        <div className="glass-pill">
+          <span
+            className={`badge-dot ${swarmState.handDetected
+              ? ''
+              : status === 'active'
+                ? 'gold'
+                : 'inactive'
+              }`}
+          />
+          <span style={{ fontSize: 13, fontWeight: 600, letterSpacing: '0.02em' }}>
+            SWORDS CONTROL
+          </span>
+          <span style={{ fontSize: 12, color: '#94a3b8' }}>|</span>
+          <label style={{ fontSize: 12, color: '#94a3b8' }} htmlFor="sword-count">
+            Swords:
+          </label>
+          <select
+            id="sword-count"
+            className="hud-select"
+            value={swarmState.swordCount}
+            onChange={(e) => setSwordCount(Number(e.target.value))}
+          >
+            {SWORD_COUNTS.map((c) => (
+              <option key={c} value={c}>
+                {c.toLocaleString()}
+              </option>
+            ))}
+          </select>
+          <span style={{ fontSize: 12, color: '#34d399', fontVariantNumeric: 'tabular-nums' }}>
+            {swarmState.fps} FPS
+          </span>
+        </div>
+
+        {/* Right Controls & Webcam Preview */}
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 10 }}>
+          <div className="glass-pill">
+            {status === 'active' ? (
+              <>
+                <button
+                  type="button"
+                  className="hud-btn"
+                  onClick={() => setShowPip((v) => !v)}
+                >
+                  {showPip ? 'Hide Cam' : 'Show Cam'}
+                </button>
+                <button type="button" className="hud-btn active" onClick={stopTracking}>
+                  Stop Hand Tracking
+                </button>
+              </>
+            ) : (
+              <button
+                type="button"
+                className="hud-btn active"
+                onClick={startTracking}
+                disabled={status === 'loading'}
+              >
+                {status === 'loading' ? 'Loading Hand Model...' : 'Enable Webcam Gestures'}
+              </button>
+            )}
+          </div>
+
+          {errorMessage && (
+            <div
+              className="glass-card"
+              style={{
+                maxWidth: 260,
+                fontSize: 12,
+                color: '#fca5a5',
+                borderColor: 'rgba(248, 113, 113, 0.4)',
+              }}
+            >
+              {errorMessage}
+            </div>
+          )}
+
+          {/* Always keep WebcamPip mounted so videoRef exists before startTracking */}
+          <div
+            className="glass-card"
+            style={{
+              display: status === 'active' && showPip ? 'flex' : 'none',
+              flexDirection: 'column',
+              gap: 6,
+            }}
+          >
+            <WebcamPip videoRef={videoRef} visible={status === 'active' && showPip} />
+            <div style={{ fontSize: 11, color: '#94a3b8', textAlign: 'center' }}>
+              {swarmState.handDetected
+                ? `Detected: ${activeInfo.subtitle}`
+                : 'Show hand to camera (or use mouse)'}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom Formation Bar */}
+      <div className="hud-bottom">
+        <div className="glass-pill" style={{ flexWrap: 'wrap', justifyContent: 'center' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', paddingRight: 8 }}>
+            <span style={{ fontSize: 13, fontWeight: 600, color: '#fef3c7' }}>
+              {activeInfo.title}
+            </span>
+            <span style={{ fontSize: 11, color: '#94a3b8' }}>
+              {activeInfo.subtitle} · Keys 1–4
+            </span>
+          </div>
+
+          {MODES.map((m) => {
+            const info = GESTURE_LABELS[m];
+            const isActive = swarmState.mode === m;
+            return (
+              <button
+                key={m}
+                type="button"
+                className={`hud-btn ${isActive ? 'active' : ''}`}
+                onClick={() => setSwarmMode(m)}
+                title={info.subtitle}
+              >
+                [{info.keyHint}] {info.title}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}
