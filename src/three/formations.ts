@@ -112,30 +112,35 @@ export function computeFormationTarget(
 
   switch (mode) {
     case 'PALM_LOTUS': {
-      // Flat, dense radial sunburst mandala (golden inner core -> emerald outer rim)
+      // 3D Radial Energy Burst Sphere: every particle points radially outward from center
       const cx = handX * 0.45;
       const cy = handY * 0.45;
-      const ringRadius = 0.8 + Math.sqrt(ratio) * 5.3;
-      const spin = time * 0.25 * (i % 2 === 0 ? 1 : -0.5);
-      const angle = i * GOLDEN_ANGLE + spin;
-      const cosA = Math.cos(angle);
-      const sinA = Math.sin(angle);
+      const cz = handZ * 0.35;
+      const yNorm = 1 - 2 * ratio;
+      const radiusAtY = Math.sqrt(Math.max(0, 1 - yNorm * yNorm));
+      const theta = i * GOLDEN_ANGLE + time * 0.18;
 
-      const wave = Math.sin(ringRadius * 1.1 - time * 2.0 + seed * 6.28) * 0.14;
-      out.tx = cx + cosA * ringRadius;
-      out.ty = cy + sinA * ringRadius;
-      out.tz = handZ * 0.35 + (seed - 0.5) * 0.35 + wave;
+      const rx = Math.cos(theta) * radiusAtY;
+      const ry = yNorm;
+      const rz = Math.sin(theta) * radiusAtY;
 
-      // Point strictly radially outward from center
-      out.dx = cosA;
-      out.dy = sinA;
-      out.dz = 0;
+      const pulse = Math.sin(time * 2.2 + seed * 6.28318) * 0.18;
+      const sphereRadius = 1.4 + Math.pow(seed, 0.65) * 3.6 + pulse;
+
+      out.tx = cx + rx * sphereRadius;
+      out.ty = cy + ry * sphereRadius;
+      out.tz = cz + rz * sphereRadius;
+
+      // Point strictly radially outward from the exact center of the sphere
+      out.dx = rx;
+      out.dy = ry;
+      out.dz = rz;
       out.orientWeight = 0.96;
       break;
     }
 
     case 'SWORD_FOLLOW': {
-      // Wide, sweeping murmuration/flock trailing the smoothed fingertip path
+      // Swirling Vortex & Swarm Follow around the smoothed fingertip path
       const trailFloat = ratio * (trailLen - 1);
       const idx0 = Math.min(trailLen - 1, Math.floor(trailFloat));
       const idx1 = Math.min(trailLen - 1, idx0 + 1);
@@ -145,32 +150,58 @@ export function computeFormationTarget(
       const by = trailY[idx0] + (trailY[idx1] - trailY[idx0]) * frac;
       const bz = trailZ[idx0] + (trailZ[idx1] - trailZ[idx0]) * frac;
 
-      // Broader flock spread with gentle wave instead of tight corkscrew
-      const spread = 1.4 + ratio * 5.2;
-      const flowAngle = ratio * 16.0 - time * 2.4 + seed * 6.28318;
-      const radial = (0.25 + 0.75 * seed) * spread;
+      // Counter-clockwise concentric vortex ring with hollow center + flocking trail
+      const ringRadius = 1.5 + ratio * 4.6;
+      const vortexAngle = ratio * 18.0 + time * 2.6 + seed * 6.28318;
+      const cosV = Math.cos(vortexAngle);
+      const sinV = Math.sin(vortexAngle);
 
-      out.tx = bx + Math.cos(flowAngle) * radial;
-      out.ty = by + Math.sin(flowAngle * 0.85) * radial * 0.75;
-      out.tz = bz + Math.sin(flowAngle * 0.6 + seed * 12.0) * spread * 0.5;
+      out.tx = bx + cosV * ringRadius;
+      out.ty = by + sinV * ringRadius * 0.82;
+      out.tz = bz + Math.sin(vortexAngle * 0.5 + seed * 10.0) * 1.1;
 
-      // Velocity-driven alignment creates crisp swooping sword streams
-      out.dx = 0;
-      out.dy = 1;
+      // Tangential counter-clockwise orientation blended with velocity
+      out.dx = -sinV;
+      out.dy = cosV * 0.82;
       out.dz = 0;
-      out.orientWeight = 0.05;
+      out.orientWeight = 0.35;
+      break;
+    }
+
+    case 'INDEX_RIBBON': {
+      // Undulating Energy Ribbon stretching horizontally across the monitor
+      const xSpan = (ratio - 0.5) * 24.0;
+      const wavePhase = xSpan * 0.45 - time * 3.2 + handX * 0.35;
+      const primaryWave = Math.sin(wavePhase) * (1.4 + Math.abs(handX) * 0.15);
+      const secondaryWave = Math.cos(xSpan * 0.25 + time * 1.8) * 0.55;
+
+      // Dense luminous spine in center, looser emerald streaks along upper/lower edges
+      const edgeSpread = (seed - 0.5) * 2.6;
+      const spineTightness = seed < 0.45 ? 0.35 : 1.0;
+
+      out.tx = xSpan + handX * 0.25;
+      out.ty = handY * 0.55 + primaryWave + secondaryWave + edgeSpread * spineTightness;
+      out.tz = handZ * 0.3 + Math.sin(wavePhase * 0.7 + seed * 6.28) * 0.9;
+
+      // Flow tangentially along the undulating ribbon
+      const slope = Math.cos(wavePhase) * 0.65;
+      out.dx = 1.0;
+      out.dy = slope;
+      out.dz = 0;
+      out.orientWeight = 0.55;
       break;
     }
 
     case 'FIST_VORTEX': {
-      // Crisp, tightly woven spiral-band Fibonacci sphere
+      // Woven Spiral Energy Orb: particles fold flat onto sphere along interlocking S-curve bands
       const cx = handX * 0.55;
       const cy = handY * 0.55;
       const yNorm = 1 - 2 * ratio;
       const radiusAtY = Math.sqrt(Math.max(0, 1 - yNorm * yNorm));
-      const theta = i * GOLDEN_ANGLE + time * 2.1;
+      const bandOffset = Math.sin(yNorm * Math.PI * 2.0) * 0.85;
+      const theta = i * GOLDEN_ANGLE + time * 2.2 + bandOffset;
 
-      const shellRadius = 3.4 + (seed - 0.5) * 0.25;
+      const shellRadius = 3.2 + (seed - 0.5) * 0.18;
       const rx = Math.cos(theta) * radiusAtY;
       const rz = Math.sin(theta) * radiusAtY;
 
@@ -178,24 +209,25 @@ export function computeFormationTarget(
       out.ty = cy + yNorm * shellRadius;
       out.tz = handZ * 0.4 + rz * shellRadius;
 
-      // Tangent direction around Y-axis for woven vortex bands
+      // Tangent direction along interlocking diagonal S-curve bands
       out.dx = -rz;
-      out.dy = 0.12 * Math.sin(theta * 2.0);
+      out.dy = 0.35 * Math.cos(yNorm * Math.PI * 2.0 + theta * 0.5);
       out.dz = rx;
-      out.orientWeight = 0.85;
+      out.orientWeight = 0.9;
       break;
     }
 
     case 'SWORD_ARRAY': {
-      // Heaven's Sword Rain: vertical swords moving through a rotating radial field.
+      // Heaven's Sword Rain: vertical swords moving through a rotating radial field,
+      // spread wider apart for clear separation.
       const cx = handX * 0.35;
       const angle = i * GOLDEN_ANGLE + time * 0.12;
-      const radial = 0.6 + Math.sqrt(ratio) * 12.5;
+      const radial = 0.9 + Math.sqrt(ratio) * 16.5;
       const hover = Math.sin(time * 2.2 + seed * 18.0) * 0.45;
 
       out.tx = cx + Math.cos(angle) * radial;
       out.ty = -4.5 + seed * 9.2 + hover;
-      out.tz = -1.5 + Math.sin(angle) * radial * 0.65;
+      out.tz = -1.5 + Math.sin(angle) * radial * 0.7;
 
       // Straight upward formation
       out.dx = 0;

@@ -22,7 +22,7 @@ export function MagicCircle() {
       meshRef.current.scale.set(scale, scale, 1);
       meshRef.current.position.x = THREE.MathUtils.lerp(
         meshRef.current.position.x,
-        swarmState.targetX * 0.35,
+        swarmState.targetX * 0.45,
         1 - Math.exp(-4.0 * dt)
       );
       meshRef.current.visible = opacityRef.current > 0.01;
@@ -32,11 +32,11 @@ export function MagicCircle() {
   return (
     <mesh
       ref={meshRef}
-      position={[0, 7.6, -1.5]}
-      rotation={[-Math.PI / 2.25, 0, 0]}
+      position={[0, 7.6, -1.2]}
+      rotation={[-Math.PI / 2, 0, 0]}
       material={material}
     >
-      <planeGeometry args={[22, 22]} />
+      <planeGeometry args={[12, 12]} />
     </mesh>
   );
 }

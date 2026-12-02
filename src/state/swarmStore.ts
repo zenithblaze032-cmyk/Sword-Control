@@ -1,29 +1,43 @@
 export type GestureMode =
   | 'PALM_LOTUS'
   | 'SWORD_FOLLOW'
+  | 'INDEX_RIBBON'
   | 'FIST_VORTEX'
   | 'SWORD_ARRAY';
 
-export const GESTURE_LABELS: Record<GestureMode, { title: string; subtitle: string; keyHint: string }> = {
+export const GESTURE_LABELS: Record<
+  GestureMode,
+  { chinese: string; title: string; subtitle: string; keyHint: string }
+> = {
   PALM_LOTUS: {
-    title: 'Lotus Mandala',
+    chinese: '莲华散华',
+    title: 'Radial Energy Burst Sphere',
     subtitle: 'Open Palm (5 fingers)',
     keyHint: '1',
   },
   SWORD_FOLLOW: {
-    title: 'Sword Qi Stream',
-    subtitle: 'Sword Finger (2 fingers)',
+    chinese: '御剑随行',
+    title: 'Swirling Vortex & Swarm Follow',
+    subtitle: 'Sword Mudra (2 fingers)',
     keyHint: '2',
   },
-  FIST_VORTEX: {
-    title: 'Vortex Shield',
-    subtitle: 'Closed Fist',
+  INDEX_RIBBON: {
+    chinese: '青虹贯日',
+    title: 'Undulating Energy Ribbon',
+    subtitle: 'Single Index Point (1 finger)',
     keyHint: '3',
   },
-  SWORD_ARRAY: {
-    title: "Heaven's Sword Array",
-    subtitle: 'Horns / 3 Fingers',
+  FIST_VORTEX: {
+    chinese: '玄元剑丸',
+    title: 'Woven Spiral Energy Orb',
+    subtitle: 'Closed Fist',
     keyHint: '4',
+  },
+  SWORD_ARRAY: {
+    chinese: '万剑归宗',
+    title: 'Ten Thousand Swords Return to One',
+    subtitle: 'Thumb, Index & Pinky',
+    keyHint: '5',
   },
 };
 

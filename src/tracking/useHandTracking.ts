@@ -38,7 +38,7 @@ export function useHandTracking() {
 
   const filterX = useRef(new OneEuroFilter(1.5, 0.08));
   const filterY = useRef(new OneEuroFilter(1.5, 0.08));
-  const debouncer = useRef(new GestureDebouncer(swarmState.mode, 4));
+  const debouncer = useRef(new GestureDebouncer(swarmState.mode, 2));
 
   const [status, setStatus] = useState<TrackingStatus>('idle');
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -100,9 +100,9 @@ export function useHandTracking() {
             },
             runningMode: 'VIDEO',
             numHands: 1,
-            minHandDetectionConfidence: 0.55,
-            minHandPresenceConfidence: 0.55,
-            minTrackingConfidence: 0.55,
+            minHandDetectionConfidence: 0.45,
+            minHandPresenceConfidence: 0.45,
+            minTrackingConfidence: 0.5,
           });
         } catch {
           if (session !== trackingSessionRef.current) return;
@@ -113,9 +113,9 @@ export function useHandTracking() {
             },
             runningMode: 'VIDEO',
             numHands: 1,
-            minHandDetectionConfidence: 0.55,
-            minHandPresenceConfidence: 0.55,
-            minTrackingConfidence: 0.55,
+            minHandDetectionConfidence: 0.45,
+            minHandPresenceConfidence: 0.45,
+            minTrackingConfidence: 0.5,
           });
         }
         if (session !== trackingSessionRef.current) {
