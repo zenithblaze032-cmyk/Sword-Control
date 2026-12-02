@@ -36,7 +36,7 @@ export function MagicCircle() {
       rotation={[-Math.PI / 2, 0, 0]}
       material={material}
     >
-      <planeGeometry args={[12, 12]} />
+      <planeGeometry args={[18, 18]} />
     </mesh>
   );
 }

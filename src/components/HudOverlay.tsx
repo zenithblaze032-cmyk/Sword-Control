@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { qiAudio } from '../audio/qiAudio';
 import {
   GESTURE_LABELS,
   MAX_SWORDS,
@@ -18,7 +19,23 @@ export function HudOverlay() {
     return unsubscribe;
   }, []);
 
-  // Auto-start webcam hand tracking on mount
+  // Auto-start Qi audio on first user interaction (browser autoplay policy)
+  useEffect(() => {
+    const unlockAudio = () => {
+      if (!qiAudio.isEnabled()) {
+        qiAudio.start();
+      }
+      window.removeEventListener('pointerdown', unlockAudio);
+      window.removeEventListener('keydown', unlockAudio);
+    };
+    window.addEventListener('pointerdown', unlockAudio);
+    window.addEventListener('keydown', unlockAudio);
+    return () => {
+      window.removeEventListener('pointerdown', unlockAudio);
+      window.removeEventListener('keydown', unlockAudio);
+      qiAudio.stop();
+    };
+  }, []);
   useEffect(() => {
     if (status === 'idle') {
       void startTracking();
