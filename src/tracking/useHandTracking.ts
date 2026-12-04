@@ -211,16 +211,23 @@ export function useHandTracking() {
             }
             if (swarmState.lockMode) {
               // Lock Mode: disable formation switching
+              const isCompactMode =
+                swarmState.mode === 'FIST_VORTEX' ||
+                swarmState.mode === 'TORNADO_PILLAR' ||
+                swarmState.mode === 'BAGUA_DOME';
+              const minVal = isCompactMode ? 0.35 : 0.3;
+              const maxVal = isCompactMode ? 2.5 : 5.0;
+
               const ef = classified.extendedFingers;
               const isOpenPalm = ef.index && ef.middle && ef.ring && ef.pinky;
               const isClosedFist = !ef.index && !ef.middle && !ef.ring && !ef.pinky;
 
               if (isOpenPalm) {
                 // Open palm enlarges
-                swarmState.lockScale += (1.75 - swarmState.lockScale) * 0.08;
+                swarmState.lockScale += (maxVal - swarmState.lockScale) * 0.08;
               } else if (isClosedFist) {
                 // Closed fist shrinks
-                swarmState.lockScale += (0.55 - swarmState.lockScale) * 0.08;
+                swarmState.lockScale += (minVal - swarmState.lockScale) * 0.08;
               } else {
                 // Pinch spread (thumb-index distance) adjusts gap only when not in open palm or closed fist
                 const palmSize = Math.max(
@@ -229,7 +236,8 @@ export function useHandTracking() {
                 );
                 const pinchRatio =
                   Math.hypot(landmarks[4].x - landmarks[8].x, landmarks[4].y - landmarks[8].y) / palmSize;
-                const targetGap = Math.max(0.55, Math.min(2.0, 0.45 + pinchRatio * 1.1));
+                const spreadFactor = isCompactMode ? 1.8 : 3.8;
+                const targetGap = Math.max(minVal, Math.min(maxVal, minVal + Math.max(0, pinchRatio - 0.15) * spreadFactor));
                 swarmState.lockGap += (targetGap - swarmState.lockGap) * 0.14;
               }
             } else {
