@@ -79,6 +79,9 @@ export function HudOverlay() {
       else if (e.key === '4') setSwarmMode('FIST_VORTEX');
       else if (e.key === '5') setSwarmMode('SWORD_ARRAY');
       else if (e.key === '6') setSwarmMode('SOVEREIGN_BLADE');
+      else if (e.key === '7') setSwarmMode('PHOENIX_WINGS');
+      else if (e.key === '8') setSwarmMode('BAGUA_DOME');
+      else if (e.key === '9') setSwarmMode('LOTUS_ORBIT');
       else if (e.key === '0') toggleDoubleHandMode();
     };
     window.addEventListener('keydown', onKeyDown);

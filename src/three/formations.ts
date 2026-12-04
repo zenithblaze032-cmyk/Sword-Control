@@ -287,5 +287,109 @@ export function computeFormationTarget(
       out.orientWeight = 0.98;
       break;
     }
+
+    case 'PHOENIX_WINGS': {
+      // Phoenix Wings (凤翼天翔): symmetrical feathered wings that flap and flare with hand speed
+      const side = i % 2 === 0 ? 1 : -1;
+      const wingRatio = Math.floor(i / 2) / Math.max(Math.floor(count / 2) - 1, 1);
+      const layer = i % 4; // 4 feather tiers
+      const span = 0.15 + wingRatio * 0.85;
+      const flare = Math.min(swarmState.handVelocity * 0.35, 1.8);
+      const flap = Math.sin(time * 2.6 - span * 2.0) * (0.65 + flare * 0.45);
+
+      const wingX = side * (1.1 + span * (6.2 + flare) + layer * 0.35);
+      const wingY = (1.0 - span) * 1.4 + Math.sin(span * Math.PI * 0.85) * 2.8 - layer * 0.85 + flap;
+      const wingZ = -1.8 - span * 1.6 - layer * 0.45 + Math.cos(time * 2.0 + span * 2.5) * 0.3;
+
+      out.tx = handX * 0.6 + wingX;
+      out.ty = handY * 0.6 + wingY;
+      out.tz = handZ * 0.5 + wingZ;
+
+      // Feathers fan outward and slightly upward
+      out.dx = side * (0.75 + span * 0.25);
+      out.dy = 0.45 + flap * 0.25 - layer * 0.12;
+      out.dz = -0.25;
+      out.orientWeight = 0.92;
+      break;
+    }
+
+    case 'BAGUA_DOME': {
+      // Bagua / Eight-Trigram Shield Dome (八卦剑盾):
+      // Rotating protective hemisphere with alternating counter-rotating rings
+      const ringCount = 5;
+      const ringIdx = i % ringCount;
+      const ringRatio = (ringIdx + 0.5) / ringCount;
+      const spinDir = ringIdx % 2 === 0 ? 1 : -1;
+      const spinSpeed = (0.7 + (ringCount - ringIdx) * 0.28) * spinDir;
+      const theta = ratio * Math.PI * 2 * 13 + time * spinSpeed;
+      const phi = ringRatio * (Math.PI * 0.46); // Hemisphere from apex to rim
+      const radius = 4.6 + Math.sin(time * 2.0 + ringIdx) * 0.18;
+
+      const sinPhi = Math.sin(phi);
+      const lx = Math.cos(theta) * sinPhi * radius;
+      const ly = Math.sin(theta) * sinPhi * radius;
+      const lz = Math.cos(phi) * radius - 1.2;
+
+      out.tx = handX * 0.65 + lx;
+      out.ty = handY * 0.65 + ly;
+      out.tz = handZ * 0.5 + lz;
+
+      // Point radially outward from dome center
+      out.dx = lx;
+      out.dy = ly;
+      out.dz = lz + 1.2;
+      out.orientWeight = 0.95;
+      break;
+    }
+
+    case 'LOTUS_ORBIT': {
+      // Lotus Orbit / Constellation (星罗棋布):
+      // Multiple smaller sword rings orbiting each other like an armillary sphere
+      const orbitCount = 6;
+      const orbitIdx = i % orbitCount;
+      const orbitPhase = (orbitIdx / orbitCount) * Math.PI * 2;
+      const ringRadius = 2.6 + (orbitIdx % 3) * 1.1;
+      const angle = ratio * Math.PI * 2 * 11 + time * (1.2 + orbitIdx * 0.22) * (orbitIdx % 2 === 0 ? 1 : -1);
+
+      // Base circle in XY
+      const cx = Math.cos(angle) * ringRadius;
+      const cy = Math.sin(angle) * ringRadius;
+
+      // Tangent direction in XY
+      const tx0 = -Math.sin(angle);
+      const ty0 = Math.cos(angle);
+
+      // Tilt each ring uniquely in 3D
+      const tiltX = orbitPhase + time * 0.35;
+      const tiltY = orbitPhase * 0.7 - time * 0.25;
+      const cosX = Math.cos(tiltX);
+      const sinX = Math.sin(tiltX);
+      const cosY = Math.cos(tiltY);
+      const sinY = Math.sin(tiltY);
+
+      // Rotate position by X then Y
+      const y1 = cy * cosX;
+      const z1 = cy * sinX;
+      const rx = cx * cosY + z1 * sinY;
+      const ry = y1;
+      const rz = -cx * sinY + z1 * cosY;
+
+      // Rotate tangent by X then Y
+      const dy1 = ty0 * cosX;
+      const dz1 = ty0 * sinX;
+      const rdx = tx0 * cosY + dz1 * sinY;
+      const rdy = dy1;
+      const rdz = -tx0 * sinY + dz1 * cosY;
+
+      out.tx = handX * 0.65 + rx;
+      out.ty = handY * 0.65 + ry;
+      out.tz = handZ * 0.5 + rz;
+
+      out.dx = rdx;
+      out.dy = rdy;
+      out.dz = rdz;
+      out.orientWeight = 0.9;
+      break;
+    }
   }
 }

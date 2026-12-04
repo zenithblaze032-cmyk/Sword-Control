@@ -4,7 +4,10 @@ export type GestureMode =
   | 'INDEX_RIBBON'
   | 'FIST_VORTEX'
   | 'SWORD_ARRAY'
-  | 'SOVEREIGN_BLADE';
+  | 'SOVEREIGN_BLADE'
+  | 'PHOENIX_WINGS'
+  | 'BAGUA_DOME'
+  | 'LOTUS_ORBIT';
 
 export const GESTURE_LABELS: Record<
   GestureMode,
@@ -45,6 +48,24 @@ export const GESTURE_LABELS: Record<
     title: 'Sovereign Giant Blade',
     subtitle: 'Press 6 / Mega Sword',
     keyHint: '6',
+  },
+  PHOENIX_WINGS: {
+    chinese: '凤翼天翔',
+    title: 'Phoenix Wings',
+    subtitle: 'Press 7 / Feathered Wings',
+    keyHint: '7',
+  },
+  BAGUA_DOME: {
+    chinese: '八卦剑盾',
+    title: 'Eight-Trigram Shield Dome',
+    subtitle: 'Press 8 / Bagua Barrier',
+    keyHint: '8',
+  },
+  LOTUS_ORBIT: {
+    chinese: '星罗棋布',
+    title: 'Lotus Orbit',
+    subtitle: 'Press 9 / Armillary Rings',
+    keyHint: '9',
   },
 };
 
