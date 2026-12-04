@@ -32,3 +32,4 @@ An interactive 3D web experience where **up to 1,000 glowing flying swords** (de
 3. [Hand Tracking & Gestures](./hand-tracking-and-gestures.md) — MediaPipe landmark math, gesture classification, smoothing, and debouncing.
 4. [Implementation Roadmap](./implementation-roadmap.md) — Step-by-step build phases and verification checkpoints.
 5. [V2 Upgrade Plan](./v2-upgrade-plan.md) — Phase-wise plan for sword trails, camera parallax, Qi themes, dual-hand control, and calibration.
+6. **Knowledge Graph (`graphify-out/`):** Run `graphify . --code-only` and `graphify cluster-only .` to regenerate `graphify-out/GRAPH_REPORT.md`, `graph.json`, and `graph.html`.

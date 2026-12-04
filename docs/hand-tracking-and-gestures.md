@@ -87,3 +87,15 @@ Raw webcam landmarks contain high-frequency jitter and occasional 1-frame miscla
 Always support non-webcam control for rapid shader/physics iteration:
 - **Keyboard `1`, `2`, `3`, `4`:** Switch directly between `PALM_LOTUS`, `SWORD_FOLLOW`, `FIST_VORTEX`, and `SWORD_ARRAY`.
 - **Mouse / Pointer move:** Drives `target3D` whenever webcam tracking is disabled or paused.
+
+---
+
+## 7. Lock Mode Controls (`swarmState.lockMode`)
+
+When **Lock Mode** is enabled, formation switching is locked and hand gestures control scale and sword spacing independently:
+- **Open Palm (all 4 fingers extended):** Enlarges `lockScale` (does not affect `lockGap`).
+- **Closed Fist (all 4 fingers curled):** Shrinks `lockScale` (does not affect `lockGap`).
+- **Pinch Spread (thumb-to-index distance, any other pose):** Adjusts `lockGap` without affecting `lockScale`.
+- **Per-mode ranges:**
+  - Compact modes (`FIST_VORTEX` Orb, `TORNADO_PILLAR` Tornado, `BAGUA_DOME` Bagua): `0.35` – `2.5`
+  - All other formations: `0.3` – `5.0`

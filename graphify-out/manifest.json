@@ -1,0 +1,152 @@
+{
+  "package.json": {
+    "mtime": 1796195911.4176898,
+    "seen": 1796405066.3273106,
+    "ast_hash": "5ad0858d62f1c65c3952040248bfa47e",
+    "semantic_hash": "5ad0858d62f1c65c3952040248bfa47e"
+  },
+  "public/mediapipe/wasm/vision_wasm_internal.js": {
+    "mtime": 1796195766.2498922,
+    "seen": 1796405066.3273146,
+    "ast_hash": "4a77caa20137170bdd50b84ce7d640ae",
+    "semantic_hash": "4a77caa20137170bdd50b84ce7d640ae"
+  },
+  "public/mediapipe/wasm/vision_wasm_module_internal.js": {
+    "mtime": 1796195766.2505739,
+    "seen": 1796405066.3273168,
+    "ast_hash": "241a27add2cc666730f6c8650080a4cf",
+    "semantic_hash": "241a27add2cc666730f6c8650080a4cf"
+  },
+  "public/mediapipe/wasm/vision_wasm_nosimd_internal.js": {
+    "mtime": 1796195766.251165,
+    "seen": 1796405066.3273175,
+    "ast_hash": "60141754615a939dd3e2781f922a436f",
+    "semantic_hash": "60141754615a939dd3e2781f922a436f"
+  },
+  "src/App.tsx": {
+    "mtime": 1796195914.939675,
+    "seen": 1796405066.3273182,
+    "ast_hash": "3288966ca79cd340f7659531c9f9c7df",
+    "semantic_hash": "3288966ca79cd340f7659531c9f9c7df"
+  },
+  "src/audio/qiAudio.ts": {
+    "mtime": 1796197012.8034823,
+    "seen": 1796405066.3273191,
+    "ast_hash": "6daaf88897b053f632132d05c94ca108",
+    "semantic_hash": "6daaf88897b053f632132d05c94ca108"
+  },
+  "src/components/HudOverlay.tsx": {
+    "mtime": 1796393329.8555553,
+    "seen": 1796405066.3273199,
+    "ast_hash": "9ca727f24deab63c1dd4de686d03c99e",
+    "semantic_hash": "9ca727f24deab63c1dd4de686d03c99e"
+  },
+  "src/components/WebcamPip.tsx": {
+    "mtime": 1796383234.170619,
+    "seen": 1796405066.3273206,
+    "ast_hash": "0e234dbcb300a435eb74b5344c4330f9",
+    "semantic_hash": "0e234dbcb300a435eb74b5344c4330f9"
+  },
+  "src/main.tsx": {
+    "mtime": 1796195916.3205063,
+    "seen": 1796405066.3273213,
+    "ast_hash": "e7f0b28d6fafc62b3bcdb6e3b779ed6a",
+    "semantic_hash": "e7f0b28d6fafc62b3bcdb6e3b779ed6a"
+  },
+  "src/state/swarmStore.ts": {
+    "mtime": 1796393329.8555553,
+    "seen": 1796405066.327322,
+    "ast_hash": "48aed796fdb01bbd55cc11ca8ee2cf27",
+    "semantic_hash": "48aed796fdb01bbd55cc11ca8ee2cf27"
+  },
+  "src/three/MagicCircle.tsx": {
+    "mtime": 1796383234.170619,
+    "seen": 1796405066.327323,
+    "ast_hash": "b2387e66658048d6ae52936ca6e17d82",
+    "semantic_hash": "b2387e66658048d6ae52936ca6e17d82"
+  },
+  "src/three/Starfield.tsx": {
+    "mtime": 1796195823.7687216,
+    "seen": 1796405066.3273237,
+    "ast_hash": "72388ce804438317e2de308ca1f817b6",
+    "semantic_hash": "72388ce804438317e2de308ca1f817b6"
+  },
+  "src/three/SwordScene.tsx": {
+    "mtime": 1796393329.8555553,
+    "seen": 1796405066.3273244,
+    "ast_hash": "fa690b6fa95b93a526e8b5239b5154d8",
+    "semantic_hash": "fa690b6fa95b93a526e8b5239b5154d8"
+  },
+  "src/three/SwordSwarm.tsx": {
+    "mtime": 1796393329.8555553,
+    "seen": 1796405066.327325,
+    "ast_hash": "8c7f87e182ad39c3eb2747400c1493fc",
+    "semantic_hash": "8c7f87e182ad39c3eb2747400c1493fc"
+  },
+  "src/three/TargetCursor.tsx": {
+    "mtime": 1796197013.7343836,
+    "seen": 1796405066.3273256,
+    "ast_hash": "b53b70def1092111596bd463ebd58eb5",
+    "semantic_hash": "b53b70def1092111596bd463ebd58eb5"
+  },
+  "src/three/formations.ts": {
+    "mtime": 1796393329.8711545,
+    "seen": 1796405066.3273265,
+    "ast_hash": "32a65e850afbebbbded33786c26e4053",
+    "semantic_hash": "32a65e850afbebbbded33786c26e4053"
+  },
+  "src/three/shaders/magicCircleShader.ts": {
+    "mtime": 1796383234.170619,
+    "seen": 1796405066.327327,
+    "ast_hash": "1b194e09cc1d2acec3b4e91d63dadbaf",
+    "semantic_hash": "1b194e09cc1d2acec3b4e91d63dadbaf"
+  },
+  "src/three/shaders/swordShader.ts": {
+    "mtime": 1796386050.5310888,
+    "seen": 1796405066.3273277,
+    "ast_hash": "8d0a43aa55729b8b38807e11b8c28928",
+    "semantic_hash": "8d0a43aa55729b8b38807e11b8c28928"
+  },
+  "src/three/swordGeometry.ts": {
+    "mtime": 1796393329.8711545,
+    "seen": 1796405066.3273282,
+    "ast_hash": "03f7c2871cd1cb97090e008c11f5f4d5",
+    "semantic_hash": "03f7c2871cd1cb97090e008c11f5f4d5"
+  },
+  "src/tracking/filters.ts": {
+    "mtime": 1796383234.1753151,
+    "seen": 1796405066.327329,
+    "ast_hash": "cf438c8f8adc897eebcee35c89e69547",
+    "semantic_hash": "cf438c8f8adc897eebcee35c89e69547"
+  },
+  "src/tracking/gestureClassifier.ts": {
+    "mtime": 1796393329.8711545,
+    "seen": 1796405066.3273299,
+    "ast_hash": "dbb99aad2e54dda6a67bc63dd20ad90a",
+    "semantic_hash": "dbb99aad2e54dda6a67bc63dd20ad90a"
+  },
+  "src/tracking/useHandTracking.ts": {
+    "mtime": 1796404248.439137,
+    "seen": 1796405066.3273304,
+    "ast_hash": "cb740c67d6fa2d1d62e2872d83a2d625",
+    "semantic_hash": "cb740c67d6fa2d1d62e2872d83a2d625"
+  },
+  "tsconfig.json": {
+    "mtime": 1796195718.22181,
+    "seen": 1796405066.3273313,
+    "ast_hash": "aadb02862344095776d7990d64a854c1",
+    "semantic_hash": "aadb02862344095776d7990d64a854c1"
+  },
+  "vite.config.ts": {
+    "mtime": 1796195719.5076265,
+    "seen": 1796405066.327332,
+    "ast_hash": "eb98c53348e57a55028f415914969a6b",
+    "semantic_hash": "eb98c53348e57a55028f415914969a6b"
+  },
+  "reference_video.mp4": {
+    "mtime": 1796053096.9499557,
+    "seen": 1796405066.3273325,
+    "ast_hash": "f1434073781ee4d89fe93753232fa49e",
+    "semantic_hash": "f1434073781ee4d89fe93753232fa49e"
+  }
+}

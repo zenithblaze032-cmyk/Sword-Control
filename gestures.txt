@@ -1,0 +1,23 @@
+HAND GESTURES
+-------------
+- Open Palm (5 fingers)         : Radial Energy Burst Sphere
+- 4 Fingers (Thumb tucked)      : Lotus Orbit
+- 4 Fingers Together (Sideways) : Energy Ribbon
+- Two Fingers (Index + Middle)  : Sword Follow / Vortex
+- Closed Fist                   : Spiral Energy Orb
+- Lateral Fist (Sword grip)     : Sovereign Giant Blade
+- Rock-On / 3 Fingers           : Sword Storm + Golden Halo
+- Finger Gun (Thumb + Index)    : Tornado Pillar
+- OK Sign (Pinch + 3 fingers)   : Bagua Shield Dome
+- Clap & Hold (2 hands, 0.6s)   : Toggle Double-Hand Mode
+
+LOCK MODE
+---------
+- Open Palm   : Enlarge
+- Closed Fist : Shrink
+- Pinch Spread: Adjust sword gap (any pose except full open/fist)
+
+FALLBACK CONTROLS
+-----------------
+- Keys 1-4   : Switch formations
+- Mouse Move : Move target
