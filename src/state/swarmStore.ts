@@ -5,7 +5,7 @@ export type GestureMode =
   | 'FIST_VORTEX'
   | 'SWORD_ARRAY'
   | 'SOVEREIGN_BLADE'
-  | 'PHOENIX_WINGS'
+  | 'TORNADO_PILLAR'
   | 'BAGUA_DOME'
   | 'LOTUS_ORBIT';
 
@@ -49,10 +49,10 @@ export const GESTURE_LABELS: Record<
     subtitle: 'Press 6 / Mega Sword',
     keyHint: '6',
   },
-  PHOENIX_WINGS: {
-    chinese: '凤翼天翔',
-    title: 'Phoenix Wings',
-    subtitle: 'Press 7 / Feathered Wings',
+  TORNADO_PILLAR: {
+    chinese: '剑气冲霄',
+    title: 'Tornado Pillar',
+    subtitle: 'Press 7 / Sky-Piercing Vortex',
     keyHint: '7',
   },
   BAGUA_DOME: {

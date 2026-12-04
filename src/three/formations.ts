@@ -288,27 +288,26 @@ export function computeFormationTarget(
       break;
     }
 
-    case 'PHOENIX_WINGS': {
-      // Phoenix Wings (凤翼天翔): symmetrical feathered wings that flap and flare with hand speed
-      const side = i % 2 === 0 ? 1 : -1;
-      const wingRatio = Math.floor(i / 2) / Math.max(Math.floor(count / 2) - 1, 1);
-      const layer = i % 4; // 4 feather tiers
-      const span = 0.15 + wingRatio * 0.85;
-      const flare = Math.min(swarmState.handVelocity * 0.35, 1.8);
-      const flap = Math.sin(time * 2.6 - span * 2.0) * (0.65 + flare * 0.45);
+    case 'TORNADO_PILLAR': {
+      // Tornado / Sky-Piercing Pillar (剑气冲霄):
+      // A tall, narrow vertical vortex spiraling upward from the floor to the sky, widening at the top
+      const heightRatio = ratio;
+      const y = -5.5 + heightRatio * 11.5;
+      const radius = 0.6 + Math.pow(heightRatio, 1.35) * 4.2 + seed * 0.35;
+      const spinSpeed = 3.8 - heightRatio * 1.4;
+      const angle = heightRatio * Math.PI * 10.0 - time * spinSpeed + seed * 1.2;
 
-      const wingX = side * (1.1 + span * (6.2 + flare) + layer * 0.35);
-      const wingY = (1.0 - span) * 1.4 + Math.sin(span * Math.PI * 0.85) * 2.8 - layer * 0.85 + flap;
-      const wingZ = -1.8 - span * 1.6 - layer * 0.45 + Math.cos(time * 2.0 + span * 2.5) * 0.3;
+      const tx = Math.cos(angle) * radius;
+      const tz = Math.sin(angle) * radius;
 
-      out.tx = handX * 0.6 + wingX;
-      out.ty = handY * 0.6 + wingY;
-      out.tz = handZ * 0.5 + wingZ;
+      out.tx = handX * 0.65 + tx;
+      out.ty = handY * 0.4 + y;
+      out.tz = handZ * 0.5 + tz;
 
-      // Feathers fan outward and slightly upward
-      out.dx = side * (0.75 + span * 0.25);
-      out.dy = 0.45 + flap * 0.25 - layer * 0.12;
-      out.dz = -0.25;
+      // Spiral upward tangent
+      out.dx = -Math.sin(angle) * radius;
+      out.dy = 2.6;
+      out.dz = Math.cos(angle) * radius;
       out.orientWeight = 0.92;
       break;
     }
@@ -316,14 +315,14 @@ export function computeFormationTarget(
     case 'BAGUA_DOME': {
       // Bagua / Eight-Trigram Shield Dome (八卦剑盾):
       // Rotating protective hemisphere with alternating counter-rotating rings
-      const ringCount = 5;
+      const ringCount = 4;
       const ringIdx = i % ringCount;
-      const ringRatio = (ringIdx + 0.5) / ringCount;
+      const ringRatio = (ringIdx + 0.45) / ringCount;
       const spinDir = ringIdx % 2 === 0 ? 1 : -1;
       const spinSpeed = (0.7 + (ringCount - ringIdx) * 0.28) * spinDir;
       const theta = ratio * Math.PI * 2 * 13 + time * spinSpeed;
-      const phi = ringRatio * (Math.PI * 0.46); // Hemisphere from apex to rim
-      const radius = 4.6 + Math.sin(time * 2.0 + ringIdx) * 0.18;
+      const phi = ringRatio * (Math.PI * 0.48); // Hemisphere from apex to rim
+      const radius = 5.4 + Math.sin(time * 2.0 + ringIdx) * 0.18;
 
       const sinPhi = Math.sin(phi);
       const lx = Math.cos(theta) * sinPhi * radius;
