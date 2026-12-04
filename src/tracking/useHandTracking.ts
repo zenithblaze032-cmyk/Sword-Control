@@ -210,23 +210,27 @@ export function useHandTracking() {
               swarmState.ribbonDirection = classified.ribbonDirection;
             }
             if (swarmState.lockMode) {
-              // Lock Mode: disable formation switching and map hand gestures to scale & gap
-              const palmSize = Math.max(
-                Math.hypot(landmarks[0].x - landmarks[9].x, landmarks[0].y - landmarks[9].y),
-                0.001
-              );
-              // Pinch distance -> gap between swords
-              const pinchRatio =
-                Math.hypot(landmarks[4].x - landmarks[8].x, landmarks[4].y - landmarks[8].y) / palmSize;
-              const targetGap = Math.max(0.55, Math.min(2.0, 0.45 + pinchRatio * 1.1));
-              swarmState.lockGap += (targetGap - swarmState.lockGap) * 0.14;
-
-              // Open palm enlarges, closed fist shrinks
+              // Lock Mode: disable formation switching
               const ef = classified.extendedFingers;
-              if (ef.index && ef.middle && ef.ring && ef.pinky) {
+              const isOpenPalm = ef.index && ef.middle && ef.ring && ef.pinky;
+              const isClosedFist = !ef.index && !ef.middle && !ef.ring && !ef.pinky;
+
+              if (isOpenPalm) {
+                // Open palm enlarges
                 swarmState.lockScale += (1.75 - swarmState.lockScale) * 0.08;
-              } else if (!ef.index && !ef.middle && !ef.ring && !ef.pinky) {
+              } else if (isClosedFist) {
+                // Closed fist shrinks
                 swarmState.lockScale += (0.55 - swarmState.lockScale) * 0.08;
+              } else {
+                // Pinch spread (thumb-index distance) adjusts gap only when not in open palm or closed fist
+                const palmSize = Math.max(
+                  Math.hypot(landmarks[0].x - landmarks[9].x, landmarks[0].y - landmarks[9].y),
+                  0.001
+                );
+                const pinchRatio =
+                  Math.hypot(landmarks[4].x - landmarks[8].x, landmarks[4].y - landmarks[8].y) / palmSize;
+                const targetGap = Math.max(0.55, Math.min(2.0, 0.45 + pinchRatio * 1.1));
+                swarmState.lockGap += (targetGap - swarmState.lockGap) * 0.14;
               }
             } else {
               const nextMode = debouncer.current.update(classified.mode);
