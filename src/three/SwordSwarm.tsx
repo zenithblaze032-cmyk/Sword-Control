@@ -127,9 +127,9 @@ export function SwordSwarm() {
 
     const { pos, vel, dir, seeds, trailX, trailY, trailZ, targetOut } = sim;
     const mode = swarmState.mode;
-    const stiffness = mode === 'SWORD_FOLLOW' ? 18.0 : mode === 'FIST_VORTEX' ? 22.0 : 12.0;
-    const damping = Math.exp(-(mode === 'SWORD_FOLLOW' ? 4.4 : 5.4) * dt);
-    const orientLerp = 1 - Math.exp(-10.0 * dt);
+    const stiffness = mode === 'SWORD_FOLLOW' ? 28.0 : mode === 'FIST_VORTEX' ? 30.0 : mode === 'SOVEREIGN_BLADE' ? 32.0 : 20.0;
+    const damping = Math.exp(-(mode === 'SWORD_FOLLOW' ? 5.2 : 6.0) * dt);
+    const orientLerp = 1 - Math.exp(-16.0 * dt);
 
     const matrixArray = mesh.instanceMatrix.array as Float32Array;
     const hx = swarmState.targetX;

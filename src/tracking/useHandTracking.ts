@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { FilesetResolver, HandLandmarker } from '@mediapipe/tasks-vision';
-import { setSwarmMode, swarmState } from '../state/swarmStore';
+import { setSwarmMode, swarmState, toggleDoubleHandMode } from '../state/swarmStore';
 import { classifyHandGesture } from './gestureClassifier';
 import { GestureDebouncer, OneEuroFilter } from './filters';
 
@@ -174,6 +174,8 @@ export function useHandTracking() {
       setStatus('active');
       lastVideoTimeRef.current = -1;
 
+      let clapStartMs = 0;
+      let clapCooldownUntil = 0;
       const detectLoop = () => {
         const vid = videoRef.current;
         const detector = landmarkerRef.current;
@@ -207,11 +209,9 @@ export function useHandTracking() {
             if (classified.ribbonDirection !== undefined) {
               swarmState.ribbonDirection = classified.ribbonDirection;
             }
-            if (!swarmState.bladeSurgeLocked) {
-              const nextMode = debouncer.current.update(classified.mode);
-              if (nextMode !== swarmState.mode) {
-                setSwarmMode(nextMode);
-              }
+            const nextMode = debouncer.current.update(classified.mode);
+            if (nextMode !== swarmState.mode) {
+              setSwarmMode(nextMode);
             }
 
             // Mirror X for natural webcam interaction & map to world coords
@@ -238,13 +238,32 @@ export function useHandTracking() {
               swarmState.secondHandX = Math.max(-halfW * 0.9, Math.min(halfW * 0.9, ndcX2 * halfW * 0.85));
               swarmState.secondHandY = Math.max(-halfH * 0.85, Math.min(halfH * 0.85, ndcY2 * halfH * 0.85));
               swarmState.secondHandZ = 0;
+
+              // Clap-and-hold gesture: both palm centers close together for 600ms toggles Double-Hand Mode
+              const palmDist = Math.hypot(
+                landmarks[9].x - result.landmarks[1][9].x,
+                landmarks[9].y - result.landmarks[1][9].y
+              );
+              if (palmDist < 0.14 && nowMs > clapCooldownUntil) {
+                if (clapStartMs === 0) {
+                  clapStartMs = nowMs;
+                } else if (nowMs - clapStartMs >= 600) {
+                  toggleDoubleHandMode();
+                  clapStartMs = 0;
+                  clapCooldownUntil = nowMs + 1500;
+                }
+              } else {
+                clapStartMs = 0;
+              }
             } else {
               swarmState.secondHandDetected = false;
+              clapStartMs = 0;
             }
           } else {
             swarmState.handDetected = false;
             swarmState.secondHandDetected = false;
             swarmState.landmarks = null;
+            clapStartMs = 0;
           }
         }
 

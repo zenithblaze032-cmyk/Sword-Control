@@ -7,18 +7,35 @@ import {
   setSwordCount,
   subscribeSwarmUI,
   swarmState,
-  toggleBladeSurgeLock,
   toggleDoubleHandMode,
 } from '../state/swarmStore';
 import { useHandTracking } from '../tracking/useHandTracking';
 
 export function HudOverlay() {
   const [, setTick] = useState(0);
+  const [toastText, setToastText] = useState<string | null>(null);
   const { videoRef, status, startTracking } = useHandTracking();
 
   useEffect(() => {
-    const unsubscribe = subscribeSwarmUI(() => setTick((t) => t + 1));
-    return unsubscribe;
+    let prevDouble = swarmState.doubleHandMode;
+    let timer: number | undefined;
+    const unsubscribe = subscribeSwarmUI(() => {
+      setTick((t) => t + 1);
+      if (swarmState.doubleHandMode !== prevDouble) {
+        prevDouble = swarmState.doubleHandMode;
+        setToastText(
+          swarmState.doubleHandMode
+            ? 'Double-Hand Control ON'
+            : 'Single-Hand Control'
+        );
+        window.clearTimeout(timer);
+        timer = window.setTimeout(() => setToastText(null), 1800);
+      }
+    });
+    return () => {
+      unsubscribe();
+      window.clearTimeout(timer);
+    };
   }, []);
 
   // Auto-start Qi audio on first user interaction (browser autoplay policy)
@@ -57,7 +74,7 @@ export function HudOverlay() {
       }
 
       if (e.key === '1') setSwarmMode('PALM_LOTUS');
-      else if (e.key === '2') toggleBladeSurgeLock();
+      else if (e.key === '2') setSwarmMode('SWORD_FOLLOW');
       else if (e.key === '3') setSwarmMode('INDEX_RIBBON');
       else if (e.key === '4') setSwarmMode('FIST_VORTEX');
       else if (e.key === '5') setSwarmMode('SWORD_ARRAY');
@@ -80,6 +97,30 @@ export function HudOverlay() {
         style={{ display: 'none' }}
       />
 
+      {toastText && (
+        <div
+          style={{
+            position: 'fixed',
+            top: 28,
+            left: '50%',
+            transform: 'translateX(-50%)',
+            padding: '8px 20px',
+            borderRadius: 999,
+            background: 'rgba(6, 18, 20, 0.82)',
+            border: '1px solid rgba(52, 211, 153, 0.55)',
+            boxShadow: '0 0 20px rgba(16, 185, 129, 0.25)',
+            color: '#a7f3d0',
+            fontSize: 13,
+            fontWeight: 600,
+            letterSpacing: '0.04em',
+            pointerEvents: 'none',
+            zIndex: 50,
+          }}
+        >
+          {toastText}
+        </div>
+      )}
+
       {/* Minimal bottom-center status badge */}
       <div className="hud-bottom">
         <div
@@ -89,13 +130,12 @@ export function HudOverlay() {
           style={{ padding: '8px 18px', gap: 10 }}
         >
           <span
-            className={`badge-dot ${
-              swarmState.handDetected
-                ? ''
-                : status === 'active'
-                  ? 'gold'
-                  : 'inactive'
-            }`}
+            className={`badge-dot ${swarmState.handDetected
+              ? ''
+              : status === 'active'
+                ? 'gold'
+                : 'inactive'
+              }`}
           />
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
             <span style={{ fontSize: 12, fontWeight: 600, color: '#fef3c7', lineHeight: 1.2 }}>
