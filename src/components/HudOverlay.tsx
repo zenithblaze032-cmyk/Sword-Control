@@ -8,6 +8,7 @@ import {
   subscribeSwarmUI,
   swarmState,
   toggleDoubleHandMode,
+  toggleZenMode,
 } from '../state/swarmStore';
 import { useHandTracking } from '../tracking/useHandTracking';
 
@@ -83,6 +84,7 @@ export function HudOverlay() {
       else if (e.key === '8') setSwarmMode('BAGUA_DOME');
       else if (e.key === '9') setSwarmMode('LOTUS_ORBIT');
       else if (e.key === '0') toggleDoubleHandMode();
+      else if (e.key === 'z' || e.key === 'Z') toggleZenMode();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
@@ -100,7 +102,9 @@ export function HudOverlay() {
         style={{ display: 'none' }}
       />
 
-      {toastText && (
+      {!swarmState.zenMode && (
+        <>
+          {toastText && (
         <div
           style={{
             position: 'fixed',
@@ -174,6 +178,8 @@ export function HudOverlay() {
           </label>
         </div>
       </div>
+        </>
+      )}
     </div>
   );
 }
