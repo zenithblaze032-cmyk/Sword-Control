@@ -7,6 +7,7 @@ function dist3D(a: LandmarkPoint, b: LandmarkPoint): number {
 export interface ClassifiedHand {
   mode: GestureMode | null;
   anchor: LandmarkPoint;
+  ribbonDirection?: 1 | -1;
   extendedFingers: {
     thumb: boolean;
     index: boolean;
@@ -31,15 +32,19 @@ export function classifyHandGesture(landmarks: LandmarkPoint[]): ClassifiedHand 
 
   let mode: GestureMode | null = null;
   let anchor: LandmarkPoint = landmarks[9]; // Middle MCP (stable palm center)
+  let ribbonDirection: 1 | -1 | undefined;
 
   if (!indexUp && !middleUp && !ringUp && !pinkyUp) {
-    // Closed fist -> Woven Spiral Energy Orb
-    mode = 'FIST_VORTEX';
+    // Lateral sword-grip fist (knuckles stacked vertically/laterally as if holding a sword) -> Sovereign Giant Blade
+    const knuckleDx = Math.abs(landmarks[5].x - landmarks[17].x);
+    const knuckleDy = Math.abs(landmarks[5].y - landmarks[17].y);
+    if (knuckleDy > knuckleDx * 1.15) {
+      mode = 'SOVEREIGN_BLADE';
+    } else {
+      // Closed fist -> Woven Spiral Energy Orb
+      mode = 'FIST_VORTEX';
+    }
     anchor = landmarks[9];
-  } else if (indexUp && !middleUp && !ringUp && !pinkyUp) {
-    // Single index finger point -> Undulating Energy Ribbon
-    mode = 'INDEX_RIBBON';
-    anchor = landmarks[8];
   } else if (indexUp && middleUp && !ringUp && !pinkyUp) {
     // Two-finger sword mudra (Jian Jue) -> Swirling Vortex & Swarm Follow
     mode = 'SWORD_FOLLOW';
@@ -53,14 +58,33 @@ export function classifyHandGesture(landmarks: LandmarkPoint[]): ClassifiedHand 
     mode = 'SWORD_ARRAY';
     anchor = landmarks[9];
   } else if (indexUp && middleUp && ringUp && pinkyUp) {
-    // Open palm -> Radial Energy Burst Sphere
-    mode = 'PALM_LOTUS';
-    anchor = landmarks[9];
+    // Check if all 4 fingers are held together & hand is facing left or right -> Energy Ribbon
+    const palmSize = Math.max(dist3D(wrist, landmarks[9]), 0.001);
+    const fingerSpread =
+      (dist3D(landmarks[8], landmarks[12]) +
+        dist3D(landmarks[12], landmarks[16]) +
+        dist3D(landmarks[16], landmarks[20])) /
+      3;
+    const dx = landmarks[12].x - wrist.x;
+    const dy = landmarks[12].y - wrist.y;
+    const isHorizontal = Math.abs(dx) > Math.abs(dy) * 0.85;
+
+    if (fingerSpread < palmSize * 0.58 && isHorizontal) {
+      mode = 'INDEX_RIBBON';
+      anchor = landmarks[12];
+      // Mirrored webcam: smaller x = right side of screen (+1), larger x = left side (-1)
+      ribbonDirection = dx < 0 ? 1 : -1;
+    } else {
+      // Open palm -> Radial Energy Burst Sphere
+      mode = 'PALM_LOTUS';
+      anchor = landmarks[9];
+    }
   }
 
   return {
     mode,
     anchor,
+    ribbonDirection,
     extendedFingers: {
       thumb: thumbUp,
       index: indexUp,

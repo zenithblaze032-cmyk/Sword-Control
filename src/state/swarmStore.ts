@@ -68,6 +68,8 @@ export interface SwarmSharedState {
   burstTimer: number;
   avgSpeed: number;
   doubleHandMode: boolean;
+  bladeSurgeLocked: boolean;
+  ribbonDirection: 1 | -1;
   secondHandDetected: boolean;
   secondHandX: number;
   secondHandY: number;
@@ -94,6 +96,8 @@ export const swarmState: SwarmSharedState = {
   burstTimer: 0,
   avgSpeed: 0,
   doubleHandMode: false,
+  bladeSurgeLocked: false,
+  ribbonDirection: 1,
   secondHandDetected: false,
   secondHandX: 0,
   secondHandY: 0,
@@ -131,5 +135,14 @@ export function setSwordCount(count: number): void {
 export function toggleDoubleHandMode(): void {
   swarmState.doubleHandMode = !swarmState.doubleHandMode;
   swarmState.burstTimer = 0.7;
+  notifySwarmUI();
+}
+
+export function toggleBladeSurgeLock(): void {
+  swarmState.bladeSurgeLocked = !swarmState.bladeSurgeLocked;
+  if (swarmState.bladeSurgeLocked && swarmState.mode !== 'SWORD_FOLLOW') {
+    swarmState.mode = 'SWORD_FOLLOW';
+    swarmState.burstTimer = 1.0;
+  }
   notifySwarmUI();
 }

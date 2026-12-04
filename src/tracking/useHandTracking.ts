@@ -204,9 +204,14 @@ export function useHandTracking() {
             swarmState.landmarks = landmarks;
 
             const classified = classifyHandGesture(landmarks);
-            const nextMode = debouncer.current.update(classified.mode);
-            if (nextMode !== swarmState.mode) {
-              setSwarmMode(nextMode);
+            if (classified.ribbonDirection !== undefined) {
+              swarmState.ribbonDirection = classified.ribbonDirection;
+            }
+            if (!swarmState.bladeSurgeLocked) {
+              const nextMode = debouncer.current.update(classified.mode);
+              if (nextMode !== swarmState.mode) {
+                setSwarmMode(nextMode);
+              }
             }
 
             // Mirror X for natural webcam interaction & map to world coords

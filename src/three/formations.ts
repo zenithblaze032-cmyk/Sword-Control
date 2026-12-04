@@ -176,8 +176,9 @@ export function computeFormationTarget(
 
     case 'INDEX_RIBBON': {
       // Undulating Energy Ribbon stretching horizontally across the monitor
-      const xSpan = (ratio - 0.5) * 24.0;
-      const wavePhase = xSpan * 0.45 - time * 3.2 + handX * 0.35;
+      const dir = swarmState.ribbonDirection;
+      const xSpan = (ratio - 0.5) * 24.0 * dir;
+      const wavePhase = xSpan * 0.45 - time * 3.2 * dir + handX * 0.35;
       const primaryWave = Math.sin(wavePhase) * (1.4 + Math.abs(handX) * 0.15);
       const secondaryWave = Math.cos(xSpan * 0.25 + time * 1.8) * 0.55;
 
@@ -191,8 +192,8 @@ export function computeFormationTarget(
 
       // Flow tangentially along the undulating ribbon
       const slope = Math.cos(wavePhase) * 0.65;
-      out.dx = 1.0;
-      out.dy = slope;
+      out.dx = dir;
+      out.dy = slope * dir;
       out.dz = 0;
       out.orientWeight = 0.55;
       break;

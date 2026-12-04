@@ -7,6 +7,7 @@ import {
   setSwordCount,
   subscribeSwarmUI,
   swarmState,
+  toggleBladeSurgeLock,
   toggleDoubleHandMode,
 } from '../state/swarmStore';
 import { useHandTracking } from '../tracking/useHandTracking';
@@ -56,7 +57,7 @@ export function HudOverlay() {
       }
 
       if (e.key === '1') setSwarmMode('PALM_LOTUS');
-      else if (e.key === '2') setSwarmMode('SWORD_FOLLOW');
+      else if (e.key === '2') toggleBladeSurgeLock();
       else if (e.key === '3') setSwarmMode('INDEX_RIBBON');
       else if (e.key === '4') setSwarmMode('FIST_VORTEX');
       else if (e.key === '5') setSwarmMode('SWORD_ARRAY');
