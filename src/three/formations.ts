@@ -116,10 +116,6 @@ export function computeFormationTarget(
     handZ = swarmState.secondHandDetected ? swarmState.secondHandZ : handZ;
   }
 
-  if (swarmState.lockMode) {
-    time = time * swarmState.lockSpin;
-  }
-
   switch (mode) {
     case 'PALM_LOTUS': {
       // 3D Radial Energy Burst Sphere: every particle points radially outward from center
