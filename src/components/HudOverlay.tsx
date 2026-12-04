@@ -7,6 +7,7 @@ import {
   setSwordCount,
   subscribeSwarmUI,
   swarmState,
+  toggleDoubleHandMode,
 } from '../state/swarmStore';
 import { useHandTracking } from '../tracking/useHandTracking';
 
@@ -60,6 +61,7 @@ export function HudOverlay() {
       else if (e.key === '4') setSwarmMode('FIST_VORTEX');
       else if (e.key === '5') setSwarmMode('SWORD_ARRAY');
       else if (e.key === '6') setSwarmMode('SOVEREIGN_BLADE');
+      else if (e.key === '0') toggleDoubleHandMode();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);

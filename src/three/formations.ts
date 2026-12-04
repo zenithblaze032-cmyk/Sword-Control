@@ -1,4 +1,4 @@
-import { GestureMode } from '../state/swarmStore';
+import { GestureMode, swarmState } from '../state/swarmStore';
 
 export interface FormationTarget {
   tx: number;
@@ -109,6 +109,12 @@ export function computeFormationTarget(
   out: FormationTarget
 ): void {
   const ratio = i / Math.max(count - 1, 1);
+
+  if (swarmState.doubleHandMode && i % 2 === 1) {
+    handX = swarmState.secondHandDetected ? swarmState.secondHandX : -handX;
+    handY = swarmState.secondHandDetected ? swarmState.secondHandY : handY;
+    handZ = swarmState.secondHandDetected ? swarmState.secondHandZ : handZ;
+  }
 
   switch (mode) {
     case 'PALM_LOTUS': {

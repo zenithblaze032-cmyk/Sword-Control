@@ -67,6 +67,11 @@ export interface SwarmSharedState {
   fps: number;
   burstTimer: number;
   avgSpeed: number;
+  doubleHandMode: boolean;
+  secondHandDetected: boolean;
+  secondHandX: number;
+  secondHandY: number;
+  secondHandZ: number;
 }
 
 /**
@@ -88,6 +93,11 @@ export const swarmState: SwarmSharedState = {
   fps: 60,
   burstTimer: 0,
   avgSpeed: 0,
+  doubleHandMode: false,
+  secondHandDetected: false,
+  secondHandX: 0,
+  secondHandY: 0,
+  secondHandZ: 0,
 };
 
 type Listener = () => void;
@@ -115,5 +125,11 @@ export function setSwordCount(count: number): void {
   const clamped = Math.max(1, Math.min(MAX_SWORDS, count));
   if (swarmState.swordCount === clamped) return;
   swarmState.swordCount = clamped;
+  notifySwarmUI();
+}
+
+export function toggleDoubleHandMode(): void {
+  swarmState.doubleHandMode = !swarmState.doubleHandMode;
+  swarmState.burstTimer = 0.7;
   notifySwarmUI();
 }

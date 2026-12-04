@@ -99,7 +99,7 @@ export function useHandTracking() {
               delegate: 'GPU',
             },
             runningMode: 'VIDEO',
-            numHands: 1,
+            numHands: 2,
             minHandDetectionConfidence: 0.45,
             minHandPresenceConfidence: 0.45,
             minTrackingConfidence: 0.5,
@@ -112,7 +112,7 @@ export function useHandTracking() {
               delegate: 'CPU',
             },
             runningMode: 'VIDEO',
-            numHands: 1,
+            numHands: 2,
             minHandDetectionConfidence: 0.45,
             minHandPresenceConfidence: 0.45,
             minTrackingConfidence: 0.5,
@@ -224,8 +224,21 @@ export function useHandTracking() {
             swarmState.targetX = filterX.current.filter(rawWorldX, nowSec);
             swarmState.targetY = filterY.current.filter(rawWorldY, nowSec);
             swarmState.targetZ = 0;
+
+            if (result.landmarks.length > 1) {
+              const second = classifyHandGesture(result.landmarks[1]);
+              const ndcX2 = (1 - second.anchor.x) * 2 - 1;
+              const ndcY2 = -(second.anchor.y * 2 - 1);
+              swarmState.secondHandDetected = true;
+              swarmState.secondHandX = Math.max(-halfW * 0.9, Math.min(halfW * 0.9, ndcX2 * halfW * 0.85));
+              swarmState.secondHandY = Math.max(-halfH * 0.85, Math.min(halfH * 0.85, ndcY2 * halfH * 0.85));
+              swarmState.secondHandZ = 0;
+            } else {
+              swarmState.secondHandDetected = false;
+            }
           } else {
             swarmState.handDetected = false;
+            swarmState.secondHandDetected = false;
             swarmState.landmarks = null;
           }
         }

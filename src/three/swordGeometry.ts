@@ -1,9 +1,9 @@
 import * as THREE from 'three';
 
 /**
- * Builds a low-poly Feather-Wing Spirit Rapier (羽翼灵剑) BufferGeometry oriented along +Y.
+ * Builds a low-poly Classical Immortal Jian (青霜仙剑) BufferGeometry oriented along +Y.
  * Vertex attributes:
- *  - position: 3D vertex coordinates (tip at +1.28, pommel at -0.38)
+ *  - position: 3D vertex coordinates (tip at +1.22, pommel at -0.36)
  *  - uv: (u = 0..1 edge-to-center indicator, v = 0..1 hilt-to-tip progress)
  */
 export function createSwordGeometry(): THREE.BufferGeometry {
@@ -45,7 +45,7 @@ export function createSwordGeometry(): THREE.BufferGeometry {
       [0, y1, -rz1],
       [-rx1, y1, 0],
     ];
-    const uVals = [1.0, 0.12, 1.0, 0.12];
+    const uVals = [1.0, 0.1, 1.0, 0.1];
 
     for (let i = 0; i < 4; i++) {
       const next = (i + 1) % 4;
@@ -54,45 +54,32 @@ export function createSwordGeometry(): THREE.BufferGeometry {
     }
   };
 
-  // 1. Needle-thin elongated rapier tip: y = 0.42 -> 1.28
-  const tip: [number, number, number] = [0, 1.28, 0];
+  // 1. Classical Jian double-edged tip: y = 0.48 -> 1.22
+  const tip: [number, number, number] = [0, 1.22, 0];
   const mid: [number, number, number][] = [
-    [0, 0.42, 0.022],
-    [0.044, 0.42, 0],
-    [0, 0.42, -0.022],
-    [-0.044, 0.42, 0],
+    [0, 0.48, 0.028],
+    [0.068, 0.48, 0],
+    [0, 0.48, -0.028],
+    [-0.068, 0.48, 0],
   ];
-  const midU = [1.0, 0.1, 1.0, 0.1];
+  const midU = [1.0, 0.08, 1.0, 0.08];
   for (let i = 0; i < 4; i++) {
     const next = (i + 1) % 4;
-    pushTri(mid[i], mid[next], tip, [midU[i], 0.55], [midU[next], 0.55], [1.0, 1.0]);
+    pushTri(mid[i], mid[next], tip, [midU[i], 0.58], [midU[next], 0.58], [1.0, 1.0]);
   }
 
-  // 2. Slender rapier blade body: y = 0.04 -> 0.42
-  addDiamondRing(0.04, 0.04, 0.018, 0.42, 0.044, 0.022, 0.28, 0.55);
+  // 2. Straight, slightly flared Jian blade body: y = 0.05 -> 0.48
+  addDiamondRing(0.05, 0.056, 0.022, 0.48, 0.068, 0.028, 0.28, 0.58);
 
-  // 3. Swept-back Feather-Wing Crossguard (left & right wing fins)
-  for (const side of [-1, 1] as const) {
-    const rootTop: [number, number, number] = [side * 0.035, 0.05, 0];
-    const rootBot: [number, number, number] = [side * 0.035, -0.03, 0];
-    const rootFront: [number, number, number] = [side * 0.05, 0.01, 0.022];
-    const rootBack: [number, number, number] = [side * 0.05, 0.01, -0.022];
-    const wingTip: [number, number, number] = [side * 0.24, 0.12, 0];
-    const lowerFeather: [number, number, number] = [side * 0.16, -0.06, 0];
+  // 3. Lotus-style Jian crossguard (wider, upturned lotus-petal silhouette): y = -0.03 -> 0.05
+  addDiamondRing(-0.03, 0.14, 0.028, 0.015, 0.185, 0.032, 0.22, 0.26);
+  addDiamondRing(0.015, 0.185, 0.032, 0.05, 0.065, 0.024, 0.26, 0.28);
 
-    // Upper swept wing
-    pushTri(rootTop, rootFront, wingTip, [0.9, 0.3], [0.5, 0.28], [1.0, 0.35]);
-    pushTri(rootTop, wingTip, rootBack, [0.9, 0.3], [1.0, 0.35], [0.5, 0.28]);
-    // Lower secondary feather
-    pushTri(rootFront, rootBot, lowerFeather, [0.5, 0.28], [0.8, 0.24], [0.95, 0.25]);
-    pushTri(rootBot, rootBack, lowerFeather, [0.8, 0.24], [0.5, 0.28], [0.95, 0.25]);
-  }
+  // 4. Classical Jian grip: y = -0.29 -> -0.03
+  addDiamondRing(-0.29, 0.026, 0.022, -0.03, 0.034, 0.026, 0.06, 0.22);
 
-  // 4. Slender hilt grip: y = -0.30 -> 0.04
-  addDiamondRing(-0.30, 0.02, 0.018, 0.04, 0.03, 0.022, 0.05, 0.28);
-
-  // 5. Pointed spirit pommel: y = -0.38 -> -0.30
-  addDiamondRing(-0.38, 0.005, 0.005, -0.30, 0.028, 0.024, 0.0, 0.05);
+  // 5. Faceted lotus pommel: y = -0.36 -> -0.29
+  addDiamondRing(-0.36, 0.012, 0.012, -0.29, 0.042, 0.032, 0.0, 0.06);
 
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
