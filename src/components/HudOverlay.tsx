@@ -8,6 +8,7 @@ import {
   subscribeSwarmUI,
   swarmState,
   toggleDoubleHandMode,
+  toggleLockMode,
   toggleZenMode,
 } from '../state/swarmStore';
 import { useHandTracking } from '../tracking/useHandTracking';
@@ -85,6 +86,7 @@ export function HudOverlay() {
       else if (e.key === '9') setSwarmMode('LOTUS_ORBIT');
       else if (e.key === '0') toggleDoubleHandMode();
       else if (e.key === 'z' || e.key === 'Z') toggleZenMode();
+      else if (e.key === 'x' || e.key === 'X') toggleLockMode();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);

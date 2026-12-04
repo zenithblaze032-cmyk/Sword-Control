@@ -90,6 +90,10 @@ export interface SwarmSharedState {
   avgSpeed: number;
   doubleHandMode: boolean;
   zenMode: boolean;
+  lockMode: boolean;
+  lockScale: number;
+  lockGap: number;
+  lockSpin: number;
   bladeSurgeLocked: boolean;
   ribbonDirection: 1 | -1;
   secondHandDetected: boolean;
@@ -119,6 +123,10 @@ export const swarmState: SwarmSharedState = {
   avgSpeed: 0,
   doubleHandMode: false,
   zenMode: true,
+  lockMode: false,
+  lockScale: 1.0,
+  lockGap: 1.0,
+  lockSpin: 1.0,
   bladeSurgeLocked: false,
   ribbonDirection: 1,
   secondHandDetected: false,
@@ -163,6 +171,16 @@ export function toggleDoubleHandMode(): void {
 
 export function toggleZenMode(): void {
   swarmState.zenMode = !swarmState.zenMode;
+  notifySwarmUI();
+}
+
+export function toggleLockMode(): void {
+  swarmState.lockMode = !swarmState.lockMode;
+  if (!swarmState.lockMode) {
+    swarmState.lockScale = 1.0;
+    swarmState.lockGap = 1.0;
+    swarmState.lockSpin = 1.0;
+  }
   notifySwarmUI();
 }
 

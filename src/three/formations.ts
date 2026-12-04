@@ -116,6 +116,10 @@ export function computeFormationTarget(
     handZ = swarmState.secondHandDetected ? swarmState.secondHandZ : handZ;
   }
 
+  if (swarmState.lockMode) {
+    time = time * swarmState.lockSpin;
+  }
+
   switch (mode) {
     case 'PALM_LOTUS': {
       // 3D Radial Energy Burst Sphere: every particle points radially outward from center
@@ -390,5 +394,15 @@ export function computeFormationTarget(
       out.orientWeight = 0.9;
       break;
     }
+  }
+
+  if (swarmState.lockMode) {
+    const cx = handX * 0.7;
+    const cy = handY * 0.7;
+    const cz = handZ * 0.55;
+    const totalScale = swarmState.lockScale * (0.7 + 0.3 * swarmState.lockGap);
+    out.tx = cx + (out.tx - cx) * totalScale;
+    out.ty = cy + (out.ty - cy) * totalScale;
+    out.tz = cz + (out.tz - cz) * totalScale;
   }
 }

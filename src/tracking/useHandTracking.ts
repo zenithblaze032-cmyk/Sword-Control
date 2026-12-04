@@ -209,9 +209,32 @@ export function useHandTracking() {
             if (classified.ribbonDirection !== undefined) {
               swarmState.ribbonDirection = classified.ribbonDirection;
             }
-            const nextMode = debouncer.current.update(classified.mode);
-            if (nextMode !== swarmState.mode) {
-              setSwarmMode(nextMode);
+            if (swarmState.lockMode) {
+              // Lock Mode: disable formation switching and map hand gestures to live parameters
+              const palmSize = Math.max(
+                Math.hypot(landmarks[0].x - landmarks[9].x, landmarks[0].y - landmarks[9].y),
+                0.001
+              );
+              const pinchRatio =
+                Math.hypot(landmarks[4].x - landmarks[8].x, landmarks[4].y - landmarks[8].y) / palmSize;
+              const targetScale = Math.max(0.45, Math.min(2.1, 0.35 + pinchRatio * 1.15));
+              swarmState.lockScale += (targetScale - swarmState.lockScale) * 0.15;
+
+              const ef = classified.extendedFingers;
+              if (ef.index && ef.middle && ef.ring && ef.pinky) {
+                swarmState.lockGap += (1.65 - swarmState.lockGap) * 0.08;
+              } else if (!ef.index && !ef.middle && !ef.ring && !ef.pinky) {
+                swarmState.lockGap += (0.55 - swarmState.lockGap) * 0.08;
+              }
+
+              const tilt = (landmarks[5].y - landmarks[17].y) / palmSize;
+              const targetSpin = Math.max(-2.5, Math.min(2.5, 1.0 + tilt * 2.2));
+              swarmState.lockSpin += (targetSpin - swarmState.lockSpin) * 0.12;
+            } else {
+              const nextMode = debouncer.current.update(classified.mode);
+              if (nextMode !== swarmState.mode) {
+                setSwarmMode(nextMode);
+              }
             }
 
             // Mirror X for natural webcam interaction & map to world coords
