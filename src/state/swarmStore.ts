@@ -3,7 +3,8 @@ export type GestureMode =
   | 'SWORD_FOLLOW'
   | 'INDEX_RIBBON'
   | 'FIST_VORTEX'
-  | 'SWORD_ARRAY';
+  | 'SWORD_ARRAY'
+  | 'SOVEREIGN_BLADE';
 
 export const GESTURE_LABELS: Record<
   GestureMode,
@@ -38,6 +39,12 @@ export const GESTURE_LABELS: Record<
     title: 'Sword Storm',
     subtitle: 'Thumb, Index & Pinky',
     keyHint: '5',
+  },
+  SOVEREIGN_BLADE: {
+    chinese: '万剑合一',
+    title: 'Sovereign Giant Blade',
+    subtitle: 'Press 6 / Mega Sword',
+    keyHint: '6',
   },
 };
 

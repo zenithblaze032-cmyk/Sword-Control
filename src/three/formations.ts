@@ -236,5 +236,49 @@ export function computeFormationTarget(
       out.orientWeight = 0.94;
       break;
     }
+
+    case 'SOVEREIGN_BLADE': {
+      // Sovereign Giant Blade (万剑合一): all swords converge into one colossal greatsword
+      // following the hand/cursor.
+      const sway = Math.sin(time * 1.4) * 0.12;
+      let lx = 0;
+      let ly = 0;
+      let lz = 0;
+
+      if (ratio < 0.08) {
+        // Hilt / Pommel
+        const hRatio = ratio / 0.08;
+        lx = Math.cos(i * 2.4) * 0.28;
+        ly = -5.5 + hRatio * 2.2;
+        lz = Math.sin(i * 2.4) * 0.28;
+      } else if (ratio < 0.2) {
+        // Crossguard
+        const gRatio = (ratio - 0.08) / 0.12;
+        lx = (gRatio - 0.5) * 4.6;
+        ly = -3.2 + Math.cos((gRatio - 0.5) * Math.PI) * 0.35;
+        lz = Math.sin(i * 1.7) * 0.35;
+      } else {
+        // Massive tapering blade body & tip
+        const bRatio = (ratio - 0.2) / 0.8;
+        const width = (1.0 - Math.pow(bRatio, 1.4)) * 1.15;
+        const side = i % 2 === 0 ? 1 : -1;
+        lx = side * width * (0.25 + 0.75 * seed);
+        ly = -2.9 + bRatio * 10.5;
+        lz = (seed - 0.5) * 0.45 * (1.0 - bRatio * 0.6);
+      }
+
+      // Apply subtle tilt around Z
+      const cosS = Math.cos(sway);
+      const sinS = Math.sin(sway);
+      out.tx = handX * 0.75 + lx * cosS - ly * sinS;
+      out.ty = handY * 0.75 + lx * sinS + ly * cosS;
+      out.tz = handZ * 0.6 + lz;
+
+      out.dx = -sinS;
+      out.dy = cosS;
+      out.dz = 0;
+      out.orientWeight = 0.98;
+      break;
+    }
   }
 }

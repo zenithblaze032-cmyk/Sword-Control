@@ -59,6 +59,7 @@ export function HudOverlay() {
       else if (e.key === '3') setSwarmMode('INDEX_RIBBON');
       else if (e.key === '4') setSwarmMode('FIST_VORTEX');
       else if (e.key === '5') setSwarmMode('SWORD_ARRAY');
+      else if (e.key === '6') setSwarmMode('SOVEREIGN_BLADE');
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
