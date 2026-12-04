@@ -57,6 +57,19 @@ export function classifyHandGesture(landmarks: LandmarkPoint[]): ClassifiedHand 
     // Thumb, Index & Pinky (Rock-on / Spider-Man) -> Ascending Swords & Golden Halo
     mode = 'SWORD_ARRAY';
     anchor = landmarks[9];
+  } else if (thumbUp && indexUp && !middleUp && !ringUp && !pinkyUp) {
+    // Finger Gun (Thumb + Index) -> Tornado / Sky-Piercing Pillar
+    mode = 'TORNADO_PILLAR';
+    anchor = landmarks[8];
+  } else if (
+    middleUp &&
+    ringUp &&
+    pinkyUp &&
+    dist3D(landmarks[4], landmarks[8]) < Math.max(dist3D(wrist, landmarks[9]), 0.001) * 0.45
+  ) {
+    // OK Sign (Thumb-Index pinch + 3 fingers up) -> Bagua Shield Dome
+    mode = 'BAGUA_DOME';
+    anchor = landmarks[9];
   } else if (indexUp && middleUp && ringUp && pinkyUp) {
     // Check if all 4 fingers are held together & hand is facing left or right -> Energy Ribbon
     const palmSize = Math.max(dist3D(wrist, landmarks[9]), 0.001);
@@ -74,8 +87,12 @@ export function classifyHandGesture(landmarks: LandmarkPoint[]): ClassifiedHand 
       anchor = landmarks[12];
       // Mirrored webcam: smaller x = right side of screen (+1), larger x = left side (-1)
       ribbonDirection = dx < 0 ? 1 : -1;
+    } else if (!thumbUp) {
+      // 4 Fingers (Thumb Tucked) -> Lotus Orbit
+      mode = 'LOTUS_ORBIT';
+      anchor = landmarks[9];
     } else {
-      // Open palm -> Radial Energy Burst Sphere
+      // Open palm (all 5) -> Radial Energy Burst Sphere
       mode = 'PALM_LOTUS';
       anchor = landmarks[9];
     }
