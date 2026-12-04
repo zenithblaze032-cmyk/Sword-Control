@@ -16,12 +16,18 @@ export function SwordSwarm() {
   const geometry = useMemo(() => {
     const geo = createSwordGeometry();
     const seeds = new Float32Array(MAX_SWORDS);
+    const close = new Float32Array(MAX_SWORDS);
     for (let i = 0; i < MAX_SWORDS; i++) {
       seeds[i] = Math.random();
+      close[i] = 0;
     }
     geo.setAttribute('aSeed', new THREE.InstancedBufferAttribute(seeds, 1));
+    geo.setAttribute('aClose', new THREE.InstancedBufferAttribute(close, 1));
     return geo;
   }, []);
+
+  // Per-instance proximity attribute (updated every frame from sword positions)
+  const closeAttr = geometry.getAttribute('aClose') as THREE.InstancedBufferAttribute;
 
   const material = useMemo(() => createSwordShaderMaterial(), []);
 
@@ -226,6 +232,32 @@ export function SwordSwarm() {
     }
 
     mesh.instanceMatrix.needsUpdate = true;
+
+    // --- Proximity glow: compute per-sword min-neighbor distance ---
+    // O(n^2) is fine for MAX_SWORDS=1000 (~1M simple ops per frame).
+    const closeArray = closeAttr.array as Float32Array;
+    const PROX_CLOSE = 2.0; // world units below which swords are "too close"
+    for (let i = 0; i < count; i++) {
+      const i3 = i * 3;
+      const px = pos[i3];
+      const py = pos[i3 + 1];
+      const pz = pos[i3 + 2];
+      let minDist = 9999;
+      for (let j = 0; j < count; j++) {
+        if (i === j) continue;
+        const j3 = j * 3;
+        const dx = px - pos[j3];
+        const dy = py - pos[j3 + 1];
+        const dz = pz - pos[j3 + 2];
+        const d = dx * dx + dy * dy + dz * dz;
+        if (d < minDist) minDist = d;
+      }
+      const actualDist = Math.sqrt(minDist);
+      // 1.0 when very close (<0.5), 0.0 when far (>PROX_CLOSE)
+      closeArray[i] = Math.max(0, Math.min(1, (PROX_CLOSE - actualDist) / PROX_CLOSE));
+    }
+    closeAttr.needsUpdate = true;
+
     const avgSpeed = count > 0 ? speedSum / count : 0;
     swarmState.avgSpeed = avgSpeed;
     qiAudio.update(avgSpeed);

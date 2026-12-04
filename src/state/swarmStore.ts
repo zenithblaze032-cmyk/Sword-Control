@@ -10,32 +10,32 @@ export const GESTURE_LABELS: Record<
   { chinese: string; title: string; subtitle: string; keyHint: string }
 > = {
   PALM_LOTUS: {
-    chinese: '莲华散华',
+    chinese: '莲华盛放',
     title: 'Radial Energy Burst Sphere',
     subtitle: 'Open Palm (5 fingers)',
     keyHint: '1',
   },
   SWORD_FOLLOW: {
-    chinese: '御剑随行',
-    title: 'Swirling Vortex & Swarm Follow',
+    chinese: '剑舞追星',
+    title: 'Blade Surge',
     subtitle: 'Sword Mudra (2 fingers)',
     keyHint: '2',
   },
   INDEX_RIBBON: {
-    chinese: '青虹贯日',
-    title: 'Undulating Energy Ribbon',
+    chinese: '能量纹龙',
+    title: 'Energy Ribbon',
     subtitle: 'Single Index Point (1 finger)',
     keyHint: '3',
   },
   FIST_VORTEX: {
-    chinese: '玄元剑丸',
-    title: 'Woven Spiral Energy Orb',
+    chinese: '龙息 spiral',
+    title: 'Dragon Orb',
     subtitle: 'Closed Fist',
     keyHint: '4',
   },
   SWORD_ARRAY: {
-    chinese: '万剑归宗',
-    title: 'Ten Thousand Swords Return to One',
+    chinese: '千军万剑',
+    title: 'Sword Storm',
     subtitle: 'Thumb, Index & Pinky',
     keyHint: '5',
   },
