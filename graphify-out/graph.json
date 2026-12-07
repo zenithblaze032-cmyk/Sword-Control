@@ -4,58 +4,6 @@
   "graph": {},
   "nodes": [
     {
-      "id": "public_mediapipe_wasm_vision_wasm_internal_emscripteneh",
-      "label": "EmscriptenEH",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "vision_wasm_internal.js",
-      "file_type": "code",
-      "norm_label": "emscripteneh",
-      "source_file": "public/mediapipe/wasm/vision_wasm_internal.js",
-      "source_location": "L203"
-    },
-    {
-      "id": "public_mediapipe_wasm_vision_wasm_internal_emscriptensjlj",
-      "label": "EmscriptenSjLj",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "vision_wasm_internal.js",
-      "file_type": "code",
-      "norm_label": "emscriptensjlj",
-      "source_file": "public/mediapipe/wasm/vision_wasm_internal.js",
-      "source_location": "L205"
-    },
-    {
-      "id": "public_mediapipe_wasm_vision_wasm_nosimd_internal_emscripteneh",
-      "label": "EmscriptenEH",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "vision_wasm_nosimd_internal.js",
-      "file_type": "code",
-      "norm_label": "emscripteneh",
-      "source_file": "public/mediapipe/wasm/vision_wasm_nosimd_internal.js",
-      "source_location": "L203"
-    },
-    {
-      "id": "public_mediapipe_wasm_vision_wasm_nosimd_internal_emscriptensjlj",
-      "label": "EmscriptenSjLj",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "vision_wasm_nosimd_internal.js",
-      "file_type": "code",
-      "norm_label": "emscriptensjlj",
-      "source_file": "public/mediapipe/wasm/vision_wasm_nosimd_internal.js",
-      "source_location": "L205"
-    },
-    {
       "id": "public_mediapipe_wasm_vision_wasm_nosimd_internal_exceptioninfo",
       "label": "ExceptionInfo",
       "_callable": true,
@@ -74,8 +22,8 @@
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
-      "community": 18,
-      "community_name": "QiAudioEngine",
+      "community": 3,
+      "community_name": "swarmStore.ts",
       "file_type": "code",
       "norm_label": "qiaudioengine",
       "source_file": "src/audio/qiAudio.ts",
@@ -236,6 +184,58 @@
       "norm_label": "exitstatus",
       "source_file": "public/mediapipe/wasm/vision_wasm_nosimd_internal.js",
       "source_location": "L421"
+    },
+    {
+      "id": "public_mediapipe_wasm_vision_wasm_internal_emscripteneh",
+      "label": "EmscriptenEH",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 66,
+      "community_name": "EmscriptenEH",
+      "file_type": "code",
+      "norm_label": "emscripteneh",
+      "source_file": "public/mediapipe/wasm/vision_wasm_internal.js",
+      "source_location": "L203"
+    },
+    {
+      "id": "public_mediapipe_wasm_vision_wasm_internal_emscriptensjlj",
+      "label": "EmscriptenSjLj",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 66,
+      "community_name": "EmscriptenEH",
+      "file_type": "code",
+      "norm_label": "emscriptensjlj",
+      "source_file": "public/mediapipe/wasm/vision_wasm_internal.js",
+      "source_location": "L205"
+    },
+    {
+      "id": "public_mediapipe_wasm_vision_wasm_nosimd_internal_emscripteneh",
+      "label": "EmscriptenEH",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 67,
+      "community_name": "EmscriptenEH",
+      "file_type": "code",
+      "norm_label": "emscripteneh",
+      "source_file": "public/mediapipe/wasm/vision_wasm_nosimd_internal.js",
+      "source_location": "L203"
+    },
+    {
+      "id": "public_mediapipe_wasm_vision_wasm_nosimd_internal_emscriptensjlj",
+      "label": "EmscriptenSjLj",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 67,
+      "community_name": "EmscriptenEH",
+      "file_type": "code",
+      "norm_label": "emscriptensjlj",
+      "source_file": "public/mediapipe/wasm/vision_wasm_nosimd_internal.js",
+      "source_location": "L205"
     },
     {
       "id": "public_mediapipe_wasm_vision_wasm_internal_exceptioninfo",
@@ -5207,66 +5207,6 @@
       "source_location": "L7650"
     },
     {
-      "id": "src_audio_qiaudio_qiaudioengine_isenabled",
-      "label": ".isEnabled()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 18,
-      "community_name": "QiAudioEngine",
-      "file_type": "code",
-      "norm_label": ".isenabled()",
-      "source_file": "src/audio/qiAudio.ts",
-      "source_location": "L11"
-    },
-    {
-      "id": "src_audio_qiaudio_qiaudioengine_playtransitionchime",
-      "label": ".playTransitionChime()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 18,
-      "community_name": "QiAudioEngine",
-      "file_type": "code",
-      "norm_label": ".playtransitionchime()",
-      "source_file": "src/audio/qiAudio.ts",
-      "source_location": "L97"
-    },
-    {
-      "id": "src_audio_qiaudio_qiaudioengine_start",
-      "label": ".start()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 18,
-      "community_name": "QiAudioEngine",
-      "file_type": "code",
-      "norm_label": ".start()",
-      "source_file": "src/audio/qiAudio.ts",
-      "source_location": "L15"
-    },
-    {
-      "id": "src_audio_qiaudio_qiaudioengine_stop",
-      "label": ".stop()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 18,
-      "community_name": "QiAudioEngine",
-      "file_type": "code",
-      "norm_label": ".stop()",
-      "source_file": "src/audio/qiAudio.ts",
-      "source_location": "L70"
-    },
-    {
-      "id": "src_audio_qiaudio_qiaudioengine_update",
-      "label": ".update()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 18,
-      "community_name": "QiAudioEngine",
-      "file_type": "code",
-      "norm_label": ".update()",
-      "source_file": "src/audio/qiAudio.ts",
-      "source_location": "L87"
-    },
-    {
       "id": "public_mediapipe_wasm_vision_wasm_internal_init",
       "label": "init()",
       "_callable": true,
@@ -6803,6 +6743,66 @@
       "source_location": "L4"
     },
     {
+      "id": "src_audio_qiaudio_qiaudioengine_isenabled",
+      "label": ".isEnabled()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "swarmStore.ts",
+      "file_type": "code",
+      "norm_label": ".isenabled()",
+      "source_file": "src/audio/qiAudio.ts",
+      "source_location": "L11"
+    },
+    {
+      "id": "src_audio_qiaudio_qiaudioengine_playtransitionchime",
+      "label": ".playTransitionChime()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "swarmStore.ts",
+      "file_type": "code",
+      "norm_label": ".playtransitionchime()",
+      "source_file": "src/audio/qiAudio.ts",
+      "source_location": "L98"
+    },
+    {
+      "id": "src_audio_qiaudio_qiaudioengine_start",
+      "label": ".start()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "swarmStore.ts",
+      "file_type": "code",
+      "norm_label": ".start()",
+      "source_file": "src/audio/qiAudio.ts",
+      "source_location": "L15"
+    },
+    {
+      "id": "src_audio_qiaudio_qiaudioengine_stop",
+      "label": ".stop()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "swarmStore.ts",
+      "file_type": "code",
+      "norm_label": ".stop()",
+      "source_file": "src/audio/qiAudio.ts",
+      "source_location": "L70"
+    },
+    {
+      "id": "src_audio_qiaudio_qiaudioengine_update",
+      "label": ".update()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "swarmStore.ts",
+      "file_type": "code",
+      "norm_label": ".update()",
+      "source_file": "src/audio/qiAudio.ts",
+      "source_location": "L88"
+    },
+    {
       "id": "src_components_hudoverlay_hudoverlay",
       "label": "HudOverlay()",
       "_callable": true,
@@ -6812,7 +6812,7 @@
       "file_type": "code",
       "norm_label": "hudoverlay()",
       "source_file": "src/components/HudOverlay.tsx",
-      "source_location": "L16"
+      "source_location": "L17"
     },
     {
       "id": "src_components_webcampip_webcampip",
@@ -9211,6 +9211,474 @@
       "source_location": "L3425"
     },
     {
+      "id": "docs_architecture",
+      "label": "architecture.md",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "Hand Tracking & Gesture Recognition",
+      "file_type": "document",
+      "node_kind": "page",
+      "norm_label": "architecture.md",
+      "source_file": "docs/architecture.md",
+      "source_location": "L1"
+    },
+    {
+      "id": "docs_architecture_1_high_level_pipeline",
+      "label": "1. High-Level Pipeline",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "Hand Tracking & Gesture Recognition",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "1. high-level pipeline",
+      "source_file": "docs/architecture.md",
+      "source_location": "L3"
+    },
+    {
+      "id": "docs_architecture_2_key_architectural_rules",
+      "label": "2. Key Architectural Rules",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "Hand Tracking & Gesture Recognition",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "2. key architectural rules",
+      "source_file": "docs/architecture.md",
+      "source_location": "L45"
+    },
+    {
+      "id": "docs_architecture_3_target_frame_budget_60_fps_16_67_ms",
+      "label": "3. Target Frame Budget (60 FPS = 16.67 ms)",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "Hand Tracking & Gesture Recognition",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "3. target frame budget (60 fps = 16.67 ms)",
+      "source_file": "docs/architecture.md",
+      "source_location": "L63"
+    },
+    {
+      "id": "docs_architecture_4_proposed_folder_structure",
+      "label": "4. Proposed Folder Structure",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "Hand Tracking & Gesture Recognition",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "4. proposed folder structure",
+      "source_file": "docs/architecture.md",
+      "source_location": "L74"
+    },
+    {
+      "id": "docs_architecture_architecture_overview",
+      "label": "Architecture Overview",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "Hand Tracking & Gesture Recognition",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "architecture overview",
+      "source_file": "docs/architecture.md",
+      "source_location": "L1"
+    },
+    {
+      "id": "docs_architecture_decouple_tracking_from_react_re_renders",
+      "label": "Decouple Tracking from React Re-renders",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "Hand Tracking & Gesture Recognition",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "decouple tracking from react re-renders",
+      "source_file": "docs/architecture.md",
+      "source_location": "L47"
+    },
+    {
+      "id": "docs_architecture_single_draw_call_for_all_swords",
+      "label": "Single Draw Call for All Swords",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "Hand Tracking & Gesture Recognition",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "single draw call for all swords",
+      "source_file": "docs/architecture.md",
+      "source_location": "L57"
+    },
+    {
+      "id": "docs_architecture_zero_allocation_hot_loop",
+      "label": "Zero-Allocation Hot Loop",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "Hand Tracking & Gesture Recognition",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "zero-allocation hot loop",
+      "source_file": "docs/architecture.md",
+      "source_location": "L52"
+    },
+    {
+      "id": "docs_hand_tracking_and_gestures",
+      "label": "hand-tracking-and-gestures.md",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "Hand Tracking & Gesture Recognition",
+      "file_type": "document",
+      "node_kind": "page",
+      "norm_label": "hand-tracking-and-gestures.md",
+      "source_file": "docs/hand-tracking-and-gestures.md",
+      "source_location": "L1"
+    },
+    {
+      "id": "docs_hand_tracking_and_gestures_1_mediapipe_handlandmarker_setup",
+      "label": "1. MediaPipe `HandLandmarker` Setup",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "Hand Tracking & Gesture Recognition",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "1. mediapipe `handlandmarker` setup",
+      "source_file": "docs/hand-tracking-and-gestures.md",
+      "source_location": "L7"
+    },
+    {
+      "id": "docs_hand_tracking_and_gestures_2_landmark_geometry_finger_extension_rules",
+      "label": "2. Landmark Geometry & Finger Extension Rules",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "Hand Tracking & Gesture Recognition",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "2. landmark geometry & finger extension rules",
+      "source_file": "docs/hand-tracking-and-gestures.md",
+      "source_location": "L22"
+    },
+    {
+      "id": "docs_hand_tracking_and_gestures_3_gesture_mapping_table",
+      "label": "3. Gesture Mapping Table",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "Hand Tracking & Gesture Recognition",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "3. gesture mapping table",
+      "source_file": "docs/hand-tracking-and-gestures.md",
+      "source_location": "L44"
+    },
+    {
+      "id": "docs_hand_tracking_and_gestures_4_coordinate_mapping_2d_webcam_3d_world",
+      "label": "4. Coordinate Mapping (2D Webcam \u2192 3D World)",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "Hand Tracking & Gesture Recognition",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "4. coordinate mapping (2d webcam \u2192 3d world)",
+      "source_file": "docs/hand-tracking-and-gestures.md",
+      "source_location": "L57"
+    },
+    {
+      "id": "docs_hand_tracking_and_gestures_5_smoothing_anti_flicker_stabilization",
+      "label": "5. Smoothing & Anti-Flicker Stabilization",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "Hand Tracking & Gesture Recognition",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "5. smoothing & anti-flicker stabilization",
+      "source_file": "docs/hand-tracking-and-gestures.md",
+      "source_location": "L72"
+    },
+    {
+      "id": "docs_hand_tracking_and_gestures_6_fallback_controls_no_webcam_debug_mode",
+      "label": "6. Fallback Controls (No-Webcam / Debug Mode)",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "Hand Tracking & Gesture Recognition",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "6. fallback controls (no-webcam / debug mode)",
+      "source_file": "docs/hand-tracking-and-gestures.md",
+      "source_location": "L85"
+    },
+    {
+      "id": "docs_hand_tracking_and_gestures_7_lock_mode_controls_swarmstate_lockmode",
+      "label": "7. Lock Mode Controls (`swarmState.lockMode`)",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "Hand Tracking & Gesture Recognition",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "7. lock mode controls (`swarmstate.lockmode`)",
+      "source_file": "docs/hand-tracking-and-gestures.md",
+      "source_location": "L93"
+    },
+    {
+      "id": "docs_hand_tracking_and_gestures_hand_tracking_gesture_recognition",
+      "label": "Hand Tracking & Gesture Recognition",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "Hand Tracking & Gesture Recognition",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "hand tracking & gesture recognition",
+      "source_file": "docs/hand-tracking-and-gestures.md",
+      "source_location": "L1"
+    },
+    {
+      "id": "docs_hand_tracking_and_gestures_scale_invariant_extension_check",
+      "label": "Scale-Invariant Extension Check",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "Hand Tracking & Gesture Recognition",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "scale-invariant extension check",
+      "source_file": "docs/hand-tracking-and-gestures.md",
+      "source_location": "L33"
+    },
+    {
+      "id": "docs_readme",
+      "label": "README.md",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "Hand Tracking & Gesture Recognition",
+      "file_type": "document",
+      "node_kind": "page",
+      "norm_label": "readme.md",
+      "source_file": "docs/README.md",
+      "source_location": "L1"
+    },
+    {
+      "id": "docs_readme_core_goals",
+      "label": "Core Goals",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "Hand Tracking & Gesture Recognition",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "core goals",
+      "source_file": "docs/README.md",
+      "source_location": "L7"
+    },
+    {
+      "id": "docs_readme_documentation_index",
+      "label": "Documentation Index",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "Hand Tracking & Gesture Recognition",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "documentation index",
+      "source_file": "docs/README.md",
+      "source_location": "L28"
+    },
+    {
+      "id": "docs_readme_swords_control_engineering_documentation",
+      "label": "Swords Control \u2014 Engineering Documentation",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "Hand Tracking & Gesture Recognition",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "swords control \u2014 engineering documentation",
+      "source_file": "docs/README.md",
+      "source_location": "L1"
+    },
+    {
+      "id": "docs_readme_tech_stack",
+      "label": "Tech Stack",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "Hand Tracking & Gesture Recognition",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "tech stack",
+      "source_file": "docs/README.md",
+      "source_location": "L17"
+    },
+    {
+      "id": "docs_rendering_and_physics",
+      "label": "rendering-and-physics.md",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "Hand Tracking & Gesture Recognition",
+      "file_type": "document",
+      "node_kind": "page",
+      "norm_label": "rendering-and-physics.md",
+      "source_file": "docs/rendering-and-physics.md",
+      "source_location": "L1"
+    },
+    {
+      "id": "docs_rendering_and_physics_1_sword_geometry_three_instancedmesh",
+      "label": "1. Sword Geometry (`THREE.InstancedMesh`)",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "Hand Tracking & Gesture Recognition",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "1. sword geometry (`three.instancedmesh`)",
+      "source_file": "docs/rendering-and-physics.md",
+      "source_location": "L7"
+    },
+    {
+      "id": "docs_rendering_and_physics_2_custom_sword_qi_shader_bloom",
+      "label": "2. Custom Sword Qi Shader & Bloom",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "Hand Tracking & Gesture Recognition",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "2. custom sword qi shader & bloom",
+      "source_file": "docs/rendering-and-physics.md",
+      "source_location": "L22"
+    },
+    {
+      "id": "docs_rendering_and_physics_3_physics_motion_float32array_buffers",
+      "label": "3. Physics & Motion (`Float32Array` Buffers)",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "Hand Tracking & Gesture Recognition",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "3. physics & motion (`float32array` buffers)",
+      "source_file": "docs/rendering-and-physics.md",
+      "source_location": "L33"
+    },
+    {
+      "id": "docs_rendering_and_physics_4_formation_equations",
+      "label": "4. Formation Equations",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "Hand Tracking & Gesture Recognition",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "4. formation equations",
+      "source_file": "docs/rendering-and-physics.md",
+      "source_location": "L66"
+    },
+    {
+      "id": "docs_rendering_and_physics_5_procedural_magic_circle_magiccircle_tsx",
+      "label": "5. Procedural Magic Circle (`MagicCircle.tsx`)",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "Hand Tracking & Gesture Recognition",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "5. procedural magic circle (`magiccircle.tsx`)",
+      "source_file": "docs/rendering-and-physics.md",
+      "source_location": "L88"
+    },
+    {
+      "id": "docs_rendering_and_physics_6_scaling_beyond_20_000_swords_optional_upgrade_path",
+      "label": "6. Scaling Beyond 20,000 Swords (Optional Upgrade Path)",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "Hand Tracking & Gesture Recognition",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "6. scaling beyond 20,000 swords (optional upgrade path)",
+      "source_file": "docs/rendering-and-physics.md",
+      "source_location": "L98"
+    },
+    {
+      "id": "docs_rendering_and_physics_a_open_palm_radial_lotus_mandala_palm_lotus",
+      "label": "A. Open Palm \u2014 Radial Lotus / Mandala (`PALM_LOTUS`)",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "Hand Tracking & Gesture Recognition",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "a. open palm \u2014 radial lotus / mandala (`palm_lotus`)",
+      "source_file": "docs/rendering-and-physics.md",
+      "source_location": "L68"
+    },
+    {
+      "id": "docs_rendering_and_physics_b_sword_finger_2_fingers_swarm_follow_stream_sword_follow",
+      "label": "B. Sword Finger (2 Fingers) \u2014 Swarm Follow Stream (`SWORD_FOLLOW`)",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "Hand Tracking & Gesture Recognition",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "b. sword finger (2 fingers) \u2014 swarm follow stream (`sword_follow`)",
+      "source_file": "docs/rendering-and-physics.md",
+      "source_location": "L74"
+    },
+    {
+      "id": "docs_rendering_and_physics_c_closed_fist_tight_vortex_sphere_fist_vortex",
+      "label": "C. Closed Fist \u2014 Tight Vortex Sphere (`FIST_VORTEX`)",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "Hand Tracking & Gesture Recognition",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "c. closed fist \u2014 tight vortex sphere (`fist_vortex`)",
+      "source_file": "docs/rendering-and-physics.md",
+      "source_location": "L78"
+    },
+    {
+      "id": "docs_rendering_and_physics_d_three_finger_horns_heaven_s_sword_rain_sword_array",
+      "label": "D. Three-Finger / Horns \u2014 Heaven's Sword Rain (`SWORD_ARRAY`)",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "Hand Tracking & Gesture Recognition",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "d. three-finger / horns \u2014 heaven's sword rain (`sword_array`)",
+      "source_file": "docs/rendering-and-physics.md",
+      "source_location": "L82"
+    },
+    {
+      "id": "docs_rendering_and_physics_keeping_triangle_count_low",
+      "label": "Keeping Triangle Count Low",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "Hand Tracking & Gesture Recognition",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "keeping triangle count low",
+      "source_file": "docs/rendering-and-physics.md",
+      "source_location": "L9"
+    },
+    {
+      "id": "docs_rendering_and_physics_memory_layout",
+      "label": "Memory Layout",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "Hand Tracking & Gesture Recognition",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "memory layout",
+      "source_file": "docs/rendering-and-physics.md",
+      "source_location": "L35"
+    },
+    {
+      "id": "docs_rendering_and_physics_per_frame_update_loop_useframe",
+      "label": "Per-Frame Update Loop (`useFrame`)",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "Hand Tracking & Gesture Recognition",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "per-frame update loop (`useframe`)",
+      "source_file": "docs/rendering-and-physics.md",
+      "source_location": "L44"
+    },
+    {
+      "id": "docs_rendering_and_physics_rendering_swarm_physics",
+      "label": "Rendering & Swarm Physics",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "Hand Tracking & Gesture Recognition",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "rendering & swarm physics",
+      "source_file": "docs/rendering-and-physics.md",
+      "source_location": "L1"
+    },
+    {
       "id": "src_app",
       "label": "App.tsx",
       "_origin": "ast",
@@ -9241,7 +9709,7 @@
       "file_type": "code",
       "norm_label": "qiaudio",
       "source_file": "src/audio/qiAudio.ts",
-      "source_location": "L135"
+      "source_location": "L136"
     },
     {
       "id": "src_components_hudoverlay",
@@ -12213,7 +12681,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/audio/qiAudio.ts",
-      "source_location": "L128",
+      "source_location": "L129",
       "weight": 1.0
     },
     {
@@ -12225,7 +12693,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/audio/qiAudio.ts",
-      "source_location": "L130",
+      "source_location": "L131",
       "weight": 1.0
     },
     {
@@ -12237,7 +12705,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/components/HudOverlay.tsx",
-      "source_location": "L174",
+      "source_location": "L195",
       "weight": 1.0
     },
     {
@@ -12249,7 +12717,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/components/HudOverlay.tsx",
-      "source_location": "L19",
+      "source_location": "L20",
       "weight": 1.0
     },
     {
@@ -12261,7 +12729,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/components/HudOverlay.tsx",
-      "source_location": "L24",
+      "source_location": "L25",
       "weight": 1.0
     },
     {
@@ -12273,7 +12741,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/components/HudOverlay.tsx",
-      "source_location": "L78",
+      "source_location": "L80",
       "weight": 1.0
     },
     {
@@ -12285,7 +12753,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/components/HudOverlay.tsx",
-      "source_location": "L87",
+      "source_location": "L89",
       "weight": 1.0
     },
     {
@@ -12297,7 +12765,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/components/HudOverlay.tsx",
-      "source_location": "L88",
+      "source_location": "L90",
       "weight": 1.0
     },
     {
@@ -12309,7 +12777,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/components/HudOverlay.tsx",
-      "source_location": "L89",
+      "source_location": "L91",
       "weight": 1.0
     },
     {
@@ -13274,6 +13742,18 @@
     },
     {
       "source": "src_components_hudoverlay",
+      "target": "src_components_webcampip_webcampip",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "src/components/HudOverlay.tsx",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_hudoverlay",
       "target": "src_audio_qiaudio_qiaudio",
       "relation": "imports",
       "_origin": "ast",
@@ -13802,6 +14282,18 @@
     },
     {
       "source": "src_components_hudoverlay",
+      "target": "src_components_webcampip",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "src/components/HudOverlay.tsx",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_hudoverlay",
       "target": "src_audio_qiaudio",
       "relation": "imports_from",
       "_origin": "ast",
@@ -14085,7 +14577,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "src/audio/qiAudio.ts",
-      "source_location": "L97",
+      "source_location": "L98",
       "weight": 1.0
     },
     {
@@ -14122,6 +14614,30 @@
       "context": "return_type",
       "source_file": "src/tracking/filters.ts",
       "source_location": "L69",
+      "weight": 1.0
+    },
+    {
+      "source": "public_mediapipe_wasm_vision_wasm_internal_emscriptensjlj",
+      "target": "public_mediapipe_wasm_vision_wasm_internal_emscripteneh",
+      "relation": "inherits",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "type",
+      "source_file": "public/mediapipe/wasm/vision_wasm_internal.js",
+      "source_location": "L205",
+      "weight": 1.0
+    },
+    {
+      "source": "public_mediapipe_wasm_vision_wasm_nosimd_internal_emscriptensjlj",
+      "target": "public_mediapipe_wasm_vision_wasm_nosimd_internal_emscripteneh",
+      "relation": "inherits",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "type",
+      "source_file": "public/mediapipe/wasm/vision_wasm_nosimd_internal.js",
+      "source_location": "L205",
       "weight": 1.0
     },
     {
@@ -14188,6 +14704,391 @@
       "confidence_score": 1.0,
       "source_file": "public/mediapipe/wasm/vision_wasm_nosimd_internal.js",
       "source_location": "L1216",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_architecture",
+      "target": "docs_architecture_architecture_overview",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architecture.md",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_architecture_2_key_architectural_rules",
+      "target": "docs_architecture_decouple_tracking_from_react_re_renders",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architecture.md",
+      "source_location": "L47",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_architecture_2_key_architectural_rules",
+      "target": "docs_architecture_zero_allocation_hot_loop",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architecture.md",
+      "source_location": "L52",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_architecture_2_key_architectural_rules",
+      "target": "docs_architecture_single_draw_call_for_all_swords",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architecture.md",
+      "source_location": "L57",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_architecture_architecture_overview",
+      "target": "docs_architecture_1_high_level_pipeline",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architecture.md",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_architecture_architecture_overview",
+      "target": "docs_architecture_2_key_architectural_rules",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architecture.md",
+      "source_location": "L45",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_architecture_architecture_overview",
+      "target": "docs_architecture_3_target_frame_budget_60_fps_16_67_ms",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architecture.md",
+      "source_location": "L63",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_architecture_architecture_overview",
+      "target": "docs_architecture_4_proposed_folder_structure",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architecture.md",
+      "source_location": "L74",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_hand_tracking_and_gestures",
+      "target": "docs_hand_tracking_and_gestures_hand_tracking_gesture_recognition",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/hand-tracking-and-gestures.md",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_hand_tracking_and_gestures_2_landmark_geometry_finger_extension_rules",
+      "target": "docs_hand_tracking_and_gestures_scale_invariant_extension_check",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/hand-tracking-and-gestures.md",
+      "source_location": "L33",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_hand_tracking_and_gestures_hand_tracking_gesture_recognition",
+      "target": "docs_hand_tracking_and_gestures_2_landmark_geometry_finger_extension_rules",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/hand-tracking-and-gestures.md",
+      "source_location": "L22",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_hand_tracking_and_gestures_hand_tracking_gesture_recognition",
+      "target": "docs_hand_tracking_and_gestures_3_gesture_mapping_table",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/hand-tracking-and-gestures.md",
+      "source_location": "L44",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_hand_tracking_and_gestures_hand_tracking_gesture_recognition",
+      "target": "docs_hand_tracking_and_gestures_4_coordinate_mapping_2d_webcam_3d_world",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/hand-tracking-and-gestures.md",
+      "source_location": "L57",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_hand_tracking_and_gestures_hand_tracking_gesture_recognition",
+      "target": "docs_hand_tracking_and_gestures_1_mediapipe_handlandmarker_setup",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/hand-tracking-and-gestures.md",
+      "source_location": "L7",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_hand_tracking_and_gestures_hand_tracking_gesture_recognition",
+      "target": "docs_hand_tracking_and_gestures_5_smoothing_anti_flicker_stabilization",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/hand-tracking-and-gestures.md",
+      "source_location": "L72",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_hand_tracking_and_gestures_hand_tracking_gesture_recognition",
+      "target": "docs_hand_tracking_and_gestures_6_fallback_controls_no_webcam_debug_mode",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/hand-tracking-and-gestures.md",
+      "source_location": "L85",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_hand_tracking_and_gestures_hand_tracking_gesture_recognition",
+      "target": "docs_hand_tracking_and_gestures_7_lock_mode_controls_swarmstate_lockmode",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/hand-tracking-and-gestures.md",
+      "source_location": "L93",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_readme",
+      "target": "docs_readme_swords_control_engineering_documentation",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/README.md",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_readme_swords_control_engineering_documentation",
+      "target": "docs_readme_tech_stack",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/README.md",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_readme_swords_control_engineering_documentation",
+      "target": "docs_readme_documentation_index",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/README.md",
+      "source_location": "L28",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_readme_swords_control_engineering_documentation",
+      "target": "docs_readme_core_goals",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/README.md",
+      "source_location": "L7",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_rendering_and_physics",
+      "target": "docs_rendering_and_physics_rendering_swarm_physics",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/rendering-and-physics.md",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_rendering_and_physics_1_sword_geometry_three_instancedmesh",
+      "target": "docs_rendering_and_physics_keeping_triangle_count_low",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/rendering-and-physics.md",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_rendering_and_physics_3_physics_motion_float32array_buffers",
+      "target": "docs_rendering_and_physics_memory_layout",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/rendering-and-physics.md",
+      "source_location": "L35",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_rendering_and_physics_3_physics_motion_float32array_buffers",
+      "target": "docs_rendering_and_physics_per_frame_update_loop_useframe",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/rendering-and-physics.md",
+      "source_location": "L44",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_rendering_and_physics_4_formation_equations",
+      "target": "docs_rendering_and_physics_a_open_palm_radial_lotus_mandala_palm_lotus",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/rendering-and-physics.md",
+      "source_location": "L68",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_rendering_and_physics_4_formation_equations",
+      "target": "docs_rendering_and_physics_b_sword_finger_2_fingers_swarm_follow_stream_sword_follow",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/rendering-and-physics.md",
+      "source_location": "L74",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_rendering_and_physics_4_formation_equations",
+      "target": "docs_rendering_and_physics_c_closed_fist_tight_vortex_sphere_fist_vortex",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/rendering-and-physics.md",
+      "source_location": "L78",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_rendering_and_physics_4_formation_equations",
+      "target": "docs_rendering_and_physics_d_three_finger_horns_heaven_s_sword_rain_sword_array",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/rendering-and-physics.md",
+      "source_location": "L82",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_rendering_and_physics_rendering_swarm_physics",
+      "target": "docs_rendering_and_physics_2_custom_sword_qi_shader_bloom",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/rendering-and-physics.md",
+      "source_location": "L22",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_rendering_and_physics_rendering_swarm_physics",
+      "target": "docs_rendering_and_physics_3_physics_motion_float32array_buffers",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/rendering-and-physics.md",
+      "source_location": "L33",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_rendering_and_physics_rendering_swarm_physics",
+      "target": "docs_rendering_and_physics_4_formation_equations",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/rendering-and-physics.md",
+      "source_location": "L66",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_rendering_and_physics_rendering_swarm_physics",
+      "target": "docs_rendering_and_physics_1_sword_geometry_three_instancedmesh",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/rendering-and-physics.md",
+      "source_location": "L7",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_rendering_and_physics_rendering_swarm_physics",
+      "target": "docs_rendering_and_physics_5_procedural_magic_circle_magiccircle_tsx",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/rendering-and-physics.md",
+      "source_location": "L88",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_rendering_and_physics_rendering_swarm_physics",
+      "target": "docs_rendering_and_physics_6_scaling_beyond_20_000_swords_optional_upgrade_path",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/rendering-and-physics.md",
+      "source_location": "L98",
       "weight": 1.0
     },
     {
@@ -20567,7 +21468,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/audio/qiAudio.ts",
-      "source_location": "L135",
+      "source_location": "L136",
       "weight": 1.0
     },
     {
@@ -20589,7 +21490,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/components/HudOverlay.tsx",
-      "source_location": "L16",
+      "source_location": "L17",
       "weight": 1.0
     },
     {
@@ -21588,7 +22489,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/audio/qiAudio.ts",
-      "source_location": "L87",
+      "source_location": "L88",
       "weight": 1.0
     },
     {
@@ -21599,7 +22500,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/audio/qiAudio.ts",
-      "source_location": "L97",
+      "source_location": "L98",
       "weight": 1.0
     },
     {
@@ -22139,6 +23040,39 @@
       "confidence_score": 1.0,
       "source_file": "public/mediapipe/wasm/vision_wasm_nosimd_internal.js",
       "source_location": "L7546",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_readme",
+      "target": "docs_architecture",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/README.md",
+      "source_location": "L30",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_readme",
+      "target": "docs_rendering_and_physics",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/README.md",
+      "source_location": "L31",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_readme",
+      "target": "docs_hand_tracking_and_gestures",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/README.md",
+      "source_location": "L32",
       "weight": 1.0
     },
     {
@@ -22995,5 +23929,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "ed15d64794440168435df232aa3fb020d935c4b6"
+  "built_at_commit": "870a232dd8542be2f0012267801a302412759851"
 }

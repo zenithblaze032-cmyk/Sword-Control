@@ -82,6 +82,7 @@ class QiAudioEngine {
     this.filter = null;
     this.windGain = null;
     this.masterGain = null;
+    this.ctx = null; // allow start() to recreate the AudioContext if needed
   }
 
   update(avgSpeed: number): void {

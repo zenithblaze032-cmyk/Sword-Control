@@ -12,11 +12,12 @@ import {
   toggleZenMode,
 } from '../state/swarmStore';
 import { useHandTracking } from '../tracking/useHandTracking';
+import { WebcamPip } from './WebcamPip';
 
 export function HudOverlay() {
   const [, setTick] = useState(0);
   const [toastText, setToastText] = useState<string | null>(null);
-  const { videoRef, status, startTracking } = useHandTracking();
+  const { videoRef, status, startTracking, errorMessage } = useHandTracking();
 
   useEffect(() => {
     let prevDouble = swarmState.doubleHandMode;
@@ -54,7 +55,8 @@ export function HudOverlay() {
     return () => {
       window.removeEventListener('pointerdown', unlockAudio);
       window.removeEventListener('keydown', unlockAudio);
-      qiAudio.stop();
+      // Note: do NOT call qiAudio.stop() here — StrictMode unmount/remount
+      // would kill audio that the user just unlocked.
     };
   }, []);
   useEffect(() => {
@@ -92,94 +94,113 @@ export function HudOverlay() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  const activeInfo = GESTURE_LABELS[swarmState.mode];
+  const activeInfo = GESTURE_LABELS[swarmState.mode] ?? GESTURE_LABELS.PALM_LOTUS;
 
   return (
     <div className="hud-layer">
-      {/* Hidden webcam video element for MediaPipe hand tracking */}
-      <video
-        ref={videoRef}
-        playsInline
-        muted
-        style={{ display: 'none' }}
-      />
-
+      {/* Webcam feed with hand-landmark overlay (hidden in Zen mode) */}
+      <WebcamPip videoRef={videoRef} visible={!swarmState.zenMode && swarmState.webcamActive} />
       {!swarmState.zenMode && (
         <>
           {toastText && (
-        <div
-          style={{
-            position: 'fixed',
-            top: 28,
-            left: '50%',
-            transform: 'translateX(-50%)',
-            padding: '8px 20px',
-            borderRadius: 999,
-            background: 'rgba(6, 18, 20, 0.82)',
-            border: '1px solid rgba(52, 211, 153, 0.55)',
-            boxShadow: '0 0 20px rgba(16, 185, 129, 0.25)',
-            color: '#a7f3d0',
-            fontSize: 13,
-            fontWeight: 600,
-            letterSpacing: '0.04em',
-            pointerEvents: 'none',
-            zIndex: 50,
-          }}
-        >
-          {toastText}
-        </div>
-      )}
+            <div
+              style={{
+                position: 'fixed',
+                top: 28,
+                left: '50%',
+                transform: 'translateX(-50%)',
+                padding: '8px 20px',
+                borderRadius: 999,
+                background: 'rgba(6, 18, 20, 0.82)',
+                border: '1px solid rgba(52, 211, 153, 0.55)',
+                boxShadow: '0 0 20px rgba(16, 185, 129, 0.25)',
+                color: '#a7f3d0',
+                fontSize: 13,
+                fontWeight: 600,
+                letterSpacing: '0.04em',
+                pointerEvents: 'none',
+                zIndex: 50,
+              }}
+            >
+              {toastText}
+            </div>
+          )}
+          {errorMessage && (
+            <div
+              style={{
+                position: 'fixed',
+                top: 80,
+                left: '50%',
+                transform: 'translateX(-50%)',
+                padding: '10px 20px',
+                borderRadius: 999,
+                background: 'rgba(20, 10, 10, 0.85)',
+                border: '1px solid rgba(255, 80, 80, 0.5)',
+                boxShadow: '0 0 20px rgba(255, 60, 60, 0.25)',
+                color: '#fca5a5',
+                fontSize: 12,
+                fontWeight: 600,
+                letterSpacing: '0.04em',
+                pointerEvents: 'none',
+                zIndex: 50,
+                maxWidth: '90vw',
+                textAlign: 'center',
+              }}
+            >
+              {errorMessage}
+            </div>
+          )}
 
-      {/* Minimal bottom-center status badge */}
-      <div className="hud-bottom">
-        <div
-          className="glass-pill"
-          role="status"
-          aria-live="polite"
-          style={{ padding: '8px 18px', gap: 10 }}
-        >
-          <span
-            className={`badge-dot ${swarmState.handDetected
-              ? ''
-              : status === 'active'
-                ? 'gold'
-                : 'inactive'
-              }`}
-          />
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-            <span style={{ fontSize: 12, fontWeight: 600, color: '#fef3c7', lineHeight: 1.2 }}>
-              {activeInfo.title}
-            </span>
+          {/* Minimal bottom-center status badge */}
+          <div className="hud-bottom">
+            <div
+              className="glass-pill"
+              role="status"
+              aria-live="polite"
+              style={{ padding: '8px 18px', gap: 10 }}
+            >
+              <span
+                className={`badge-dot ${swarmState.handDetected
+                  ? ''
+                  : status === 'active'
+                    ? 'gold'
+                    : 'inactive'
+                  }`}
+              />
+              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                <span style={{ fontSize: 12, fontWeight: 600, color: '#fef3c7', lineHeight: 1.2 }}>
+                  {activeInfo.title}
+                </span>
+              </div>
+              <span style={{ fontSize: 11, color: '#64748b' }}>|</span>
+              <label
+                htmlFor="sword-count-slider"
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 6,
+                  fontSize: 11,
+                  color: '#94a3b8',
+                  cursor: 'pointer',
+                }}
+              >
+                <span>Swords</span>
+                <input
+                  id="sword-count-slider"
+                  type="range"
+                  min={50}
+                  max={MAX_SWORDS}
+                  step={50}
+                  value={swarmState.swordCount}
+                  onChange={(e) => setSwordCount(Number(e.target.value))}
+                  style={{ width: 80, accentColor: '#34d399', cursor: 'pointer' }}
+                />
+                <span style={{ color: '#fef3c7', fontVariantNumeric: 'tabular-nums', minWidth: 32 }}>
+                  {swarmState.swordCount}
+                </span>
+              </label>
+            </div>
           </div>
-          <span style={{ fontSize: 11, color: '#64748b' }}>|</span>
-          <label
-            htmlFor="sword-count-slider"
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 6,
-              fontSize: 11,
-              color: '#94a3b8',
-              cursor: 'pointer',
-            }}
-          >
-            <span>Swords</span>
-            <input
-              id="sword-count-slider"
-              type="range"
-              min={50}
-              max={MAX_SWORDS}
-              step={50}
-              value={swarmState.swordCount}
-              onChange={(e) => setSwordCount(Number(e.target.value))}
-              style={{ width: 80, accentColor: '#34d399', cursor: 'pointer' }}
-            />
-            <span style={{ color: '#fef3c7', fontVariantNumeric: 'tabular-nums', minWidth: 32 }}>
-              {swarmState.swordCount}
-            </span>
-          </label>
-        </div>
-      </div>
         </>
       )}
     </div>

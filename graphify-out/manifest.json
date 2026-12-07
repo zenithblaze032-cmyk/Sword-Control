@@ -30,16 +30,16 @@
     "semantic_hash": "3288966ca79cd340f7659531c9f9c7df"
   },
   "src/audio/qiAudio.ts": {
-    "mtime": 1796197012.8034823,
-    "seen": 1796405066.3273191,
-    "ast_hash": "6daaf88897b053f632132d05c94ca108",
-    "semantic_hash": "6daaf88897b053f632132d05c94ca108"
+    "mtime": 1796643975.4823442,
+    "seen": 1796644198.5726225,
+    "ast_hash": "0a7114ae32dee0f55b219c1c32fc3005",
+    "semantic_hash": ""
   },
   "src/components/HudOverlay.tsx": {
-    "mtime": 1796393329.8555553,
-    "seen": 1796405066.3273199,
-    "ast_hash": "9ca727f24deab63c1dd4de686d03c99e",
-    "semantic_hash": "9ca727f24deab63c1dd4de686d03c99e"
+    "mtime": 1796644058.069625,
+    "seen": 1796644198.57263,
+    "ast_hash": "373819f07cc793675eaa7d94a9e64eb8",
+    "semantic_hash": ""
   },
   "src/components/WebcamPip.tsx": {
     "mtime": 1796383234.170619,
@@ -143,10 +143,52 @@
     "ast_hash": "eb98c53348e57a55028f415914969a6b",
     "semantic_hash": "eb98c53348e57a55028f415914969a6b"
   },
-  "reference_video.mp4": {
-    "mtime": 1796053096.9499557,
-    "seen": 1796405066.3273325,
-    "ast_hash": "f1434073781ee4d89fe93753232fa49e",
-    "semantic_hash": "f1434073781ee4d89fe93753232fa49e"
+  "docs/README.md": {
+    "mtime": 1796405120.4607234,
+    "seen": 1796644198.5727267,
+    "ast_hash": "184da59af9af4e6485a4f610b8a1df0c",
+    "semantic_hash": ""
+  },
+  "docs/architecture.md": {
+    "mtime": 1796197558.101938,
+    "seen": 1796644198.572732,
+    "ast_hash": "aa0867cad06fb8786d3bbf13f8418aa6",
+    "semantic_hash": ""
+  },
+  "docs/hand-tracking-and-gestures.md": {
+    "mtime": 1796405120.3665454,
+    "seen": 1796644198.572737,
+    "ast_hash": "9c341ad6dfaea7e1bd7345b9aeec3b7b",
+    "semantic_hash": ""
+  },
+  "docs/rendering-and-physics.md": {
+    "mtime": 1796197560.117273,
+    "seen": 1796644198.5727408,
+    "ast_hash": "2d0e88f738e7cc1c6754bd416d09f11a",
+    "semantic_hash": ""
+  },
+  "gestures.txt": {
+    "mtime": 1796405231.8724678,
+    "seen": 1796644198.5727446,
+    "ast_hash": "654a8487d7dd496e986fdf3ee249be21",
+    "semantic_hash": ""
+  },
+  "index.html": {
+    "mtime": 1796196462.1834486,
+    "seen": 1796644198.5727482,
+    "ast_hash": "23369365f401b40aa6002ba759bb1b1c",
+    "semantic_hash": ""
+  },
+  "pnpm-workspace.yaml": {
+    "mtime": 1796196010.9543822,
+    "seen": 1796644198.5727522,
+    "ast_hash": "0e9f4c562283ba4820ac1d049877bed1",
+    "semantic_hash": ""
+  },
+  "vite-output.txt": {
+    "mtime": 1796643700.9643521,
+    "seen": 1796644198.572756,
+    "ast_hash": "2b001aa458253fae2a40dfe27f905be0",
+    "semantic_hash": ""
   }
 }

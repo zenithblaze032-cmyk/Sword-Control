@@ -1,15 +1,16 @@
-# Graph Report - Swords Control  (2026-12-04)
+# Graph Report - Swords-Control  (2026-12-07)
 
 ## Corpus Check
-- cluster-only mode — file stats not available
+- 28 files · ~120,781 words
+- Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 873 nodes · 1114 edges · 66 communities (36 shown, 30 thin omitted)
+- 912 nodes · 1156 edges · 68 communities (36 shown, 31 thin omitted)
 - Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 71 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `ed15d647`
+- Built from commit: `870a232d`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -32,7 +33,7 @@
 - instantiateArrayBuffer
 - makeEntry
 - makeEntry
-- QiAudioEngine
+- Hand Tracking & Gesture Recognition
 - init
 - run
 - makeBlendState
@@ -79,6 +80,8 @@
 - makeDepthStencilState
 - registerType
 - statfs
+- EmscriptenEH
+- EmscriptenEH
 
 ## God Nodes (most connected - your core abstractions)
 1. `ModuleFactory()` - 119 edges
@@ -87,39 +90,39 @@
 4. `ExceptionInfo` - 13 edges
 5. `GestureMode` - 11 edges
 6. `HudOverlay()` - 9 edges
-7. `notifySwarmUI()` - 9 edges
-8. `useHandTracking()` - 9 edges
-9. `swarmState` - 9 edges
-10. `GestureDebouncer` - 7 edges
+7. `swarmState` - 9 edges
+8. `notifySwarmUI()` - 9 edges
+9. `useHandTracking()` - 9 edges
+10. `Hand Tracking & Gesture Recognition` - 8 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `GestureDebouncer` --references--> `GestureMode`  [EXTRACTED]
-  src/tracking/filters.ts → src/state/swarmStore.ts
-- `ClassifiedHand` --references--> `GestureMode`  [EXTRACTED]
-  src/tracking/gestureClassifier.ts → src/state/swarmStore.ts
-- `ClassifiedHand` --references--> `LandmarkPoint`  [EXTRACTED]
-  src/tracking/gestureClassifier.ts → src/state/swarmStore.ts
-- `useHandTracking()` --calls--> `GestureDebouncer`  [EXTRACTED]
-  src/tracking/useHandTracking.ts → src/tracking/filters.ts
-- `useHandTracking()` --calls--> `OneEuroFilter`  [EXTRACTED]
-  src/tracking/useHandTracking.ts → src/tracking/filters.ts
+- `HudOverlay()` --calls--> `setSwarmMode()`  [EXTRACTED]
+  src/components/HudOverlay.tsx → src/state/swarmStore.ts
+- `HudOverlay()` --calls--> `setSwordCount()`  [EXTRACTED]
+  src/components/HudOverlay.tsx → src/state/swarmStore.ts
+- `HudOverlay()` --calls--> `subscribeSwarmUI()`  [EXTRACTED]
+  src/components/HudOverlay.tsx → src/state/swarmStore.ts
+- `HudOverlay()` --calls--> `toggleDoubleHandMode()`  [EXTRACTED]
+  src/components/HudOverlay.tsx → src/state/swarmStore.ts
+- `HudOverlay()` --calls--> `toggleLockMode()`  [EXTRACTED]
+  src/components/HudOverlay.tsx → src/state/swarmStore.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (66 total, 30 thin omitted)
+## Communities (68 total, 31 thin omitted)
 
 ### Community 0 - "vision_wasm_internal.js"
 Cohesion: 0.01
-Nodes (18): EmscriptenEH, EmscriptenSjLj, RFC-2279, RFC-3629, NOTE: In our implementation, st_blocks = Math.ceil(st_size/st_blksize),, NOTE: This is also used as the process return code in shell environments, TODO: check for O_SEARCH? (== search for dir only), NOTE: None of the defaults here are true. We're just returning safe and (+10 more)
+Nodes (16): RFC-2279, RFC-3629, NOTE: In our implementation, st_blocks = Math.ceil(st_size/st_blksize),, NOTE: This is also used as the process return code in shell environments, TODO: check for O_SEARCH? (== search for dir only), NOTE: None of the defaults here are true. We're just returning safe and, TODO: Use mozResponseArrayBuffer, responseStream, etc. if available., TODO: in theory we should write to the winsize struct that gets (+8 more)
 
 ### Community 1 - "vision_wasm_nosimd_internal.js"
 Cohesion: 0.01
-Nodes (18): EmscriptenEH, EmscriptenSjLj, RFC-2279, RFC-3629, NOTE: In our implementation, st_blocks = Math.ceil(st_size/st_blksize),, NOTE: This is also used as the process return code in shell environments, TODO: check for O_SEARCH? (== search for dir only), NOTE: None of the defaults here are true. We're just returning safe and (+10 more)
+Nodes (16): RFC-2279, RFC-3629, NOTE: In our implementation, st_blocks = Math.ceil(st_size/st_blksize),, NOTE: This is also used as the process return code in shell environments, TODO: check for O_SEARCH? (== search for dir only), NOTE: None of the defaults here are true. We're just returning safe and, TODO: Use mozResponseArrayBuffer, responseStream, etc. if available., TODO: in theory we should write to the winsize struct that gets (+8 more)
 
 ### Community 3 - "swarmStore.ts"
-Cohesion: 0.07
-Nodes (40): App(), qiAudio, HudOverlay(), HAND_CONNECTIONS, WebcamPipProps, GESTURE_LABELS, GestureMode, LandmarkPoint (+32 more)
+Cohesion: 0.06
+Nodes (42): App(), qiAudio, QiAudioEngine, HudOverlay(), HAND_CONNECTIONS, WebcamPip(), WebcamPipProps, GESTURE_LABELS (+34 more)
 
 ### Community 4 - "dependencies"
 Cohesion: 0.05
@@ -168,6 +171,10 @@ Nodes (6): makeBufferEntry(), makeEntries(), makeEntry(), makeSamplerEntry(), ma
 ### Community 17 - "makeEntry"
 Cohesion: 0.33
 Nodes (6): makeBufferEntry(), makeEntries(), makeEntry(), makeSamplerEntry(), makeStorageTextureEntry(), makeTextureEntry()
+
+### Community 18 - "Hand Tracking & Gesture Recognition"
+Cohesion: 0.05
+Nodes (35): 1. High-Level Pipeline, 2. Key Architectural Rules, 3. Target Frame Budget (60 FPS = 16.67 ms), 4. Proposed Folder Structure, Architecture Overview, Decouple Tracking from React Re-renders, Single Draw Call for All Swords, Zero-Allocation Hot Loop (+27 more)
 
 ### Community 20 - "run"
 Cohesion: 0.40
@@ -250,24 +257,24 @@ Cohesion: 1.00
 Nodes (3): syncfs(), doCallback(), done()
 
 ## Knowledge Gaps
-- **55 isolated node(s):** `EmscriptenEH`, `EmscriptenSjLj`, `EmscriptenEH`, `EmscriptenSjLj`, `WebcamPipProps` (+50 more)
-  These have ≤1 connection - possible missing edges or undocumented components.
-- **30 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **77 isolated node(s):** `name`, `private`, `version`, `type`, `dev` (+72 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 581 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **31 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `ModuleFactory()` connect `ModuleFactory` to `makeColorAttachments`, `vision_wasm_module_internal.js`, `createWasm`, `instantiateArrayBuffer`, `makeEntry`, `convertReturnValue`, `custom_emscripten_dbgn`, `doCallback`, `fullscreenChange`, `makeDepthStencilState`, `run`, `makeBlendState`, `makeVertexAttributes`, `registerType`?**
-  _High betweenness centrality (0.025) - this node is a cross-community bridge._
+  _High betweenness centrality (0.023) - this node is a cross-community bridge._
 - **Why does `ExceptionInfo` connect `ExceptionInfo` to `vision_wasm_internal.js`?**
-  _High betweenness centrality (0.009) - this node is a cross-community bridge._
+  _High betweenness centrality (0.008) - this node is a cross-community bridge._
 - **Why does `ExceptionInfo` connect `ExceptionInfo` to `vision_wasm_nosimd_internal.js`?**
-  _High betweenness centrality (0.009) - this node is a cross-community bridge._
+  _High betweenness centrality (0.008) - this node is a cross-community bridge._
 - **Are the 61 inferred relationships involving `ModuleFactory()` (e.g. with `__asyncjs__mediapipe_map_buffer_jspi()` and `BeginGlQueryTiming()`) actually correct?**
   _`ModuleFactory()` has 61 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `EmscriptenEH`, `EmscriptenSjLj`, `EmscriptenEH` to the rest of the system?**
-  _55 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **What connects `name`, `private`, `version` to the rest of the system?**
+  _77 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `vision_wasm_internal.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.010101010101010102 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.01020408163265306 - nodes in this community are weakly interconnected._
 - **Should `vision_wasm_nosimd_internal.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.01015228426395939 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.010256410256410256 - nodes in this community are weakly interconnected._
